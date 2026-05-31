@@ -14,7 +14,9 @@
     "generate": "node scripts/generate-tools.mjs",
     "build": "npm run generate && npx tsc",
     "start": "node dist/index.js",
+    "start:http": "node dist/http.js",
     "dev": "tsx src/index.ts",
+    "dev:http": "tsx src/http.ts",
     "test": "vitest run",
     "typecheck": "npx tsc --noEmit",
     "prepublishOnly": "npm run build"
@@ -27,9 +29,11 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.0.1"
+    "@modelcontextprotocol/sdk": "^1.0.1",
+    "express": "^5.2.1"
   },
   "devDependencies": {
+    "@types/express": "^5.0.6",
     "@types/node": "^20.19.41",
     "tsx": "^4.22.4",
     "typescript": "^5.9.3",

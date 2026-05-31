@@ -70,6 +70,40 @@ Tools follow `{resource}_{operationId}` from the OpenAPI tags, e.g.:
 
 Run `npm run generate` after updating `openapi/api-reference.json` to refresh tools.
 
+## Railway (hosted MCP)
+
+The HTTP server exposes Streamable MCP at `/mcp` (stateless). Beehiiv credentials stay server-side; clients authenticate with an API key (same pattern as TrackerMane MCP).
+
+```bash
+npm install -g @railway/cli
+export RAILWAY_TOKEN=...   # account or project token
+./scripts/deploy-railway.sh
+```
+
+Manual:
+
+```bash
+railway init --name mcp-beehiiv
+doppler run --project dealseek --config prd -- railway variables set \
+  BEEHIIV_API_KEY="$BEEHIIV_API_KEY" \
+  BEEHIIV_PUBLICATION_ID=pub_477b0b68-0ab1-4b3f-954e-d1f6302b58a7 \
+  MCP_API_KEY="$(openssl rand -hex 32)"
+railway up --detach
+railway domain
+```
+
+Send the key on every request via `X-API-Key: <key>` (preferred for LobsterMane) or `Authorization: Bearer <key>`.
+
+LobsterMane custom MCP (HTTP):
+
+```json
+{
+  "kind": "http",
+  "url": "https://<your-service>.up.railway.app/mcp",
+  "headers": { "X-API-Key": "${BEEHIIV_MCP_API_KEY}" }
+}
+```
+
 ## Development
 
 ```bash
