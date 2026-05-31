@@ -1,0 +1,38 @@
+{
+  "name": "@frozen-software/mcp-beehiiv",
+  "version": "1.0.0",
+  "description": "MCP server wrapping the Beehiiv API v2 with full read/write access",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "mcp-beehiiv": "dist/index.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "generate": "node scripts/generate-tools.mjs",
+    "build": "npm run generate && npx tsc",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "test": "vitest run",
+    "typecheck": "npx tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "beehiiv",
+    "newsletter",
+    "model-context-protocol"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.41",
+    "tsx": "^4.22.4",
+    "typescript": "^5.9.3",
+    "vitest": "^1.6.1"
+  }
+}
