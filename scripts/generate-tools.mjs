@@ -20,13 +20,62 @@ function cleanSummary(text) {
     .trim();
 }
 
-function openapiTypeToJsonSchema(schema) {
+function lookupRef(ref) {
+  if (typeof ref !== 'string' || !ref.startsWith('#/')) {
+    return undefined;
+  }
+  const parts = ref.slice(2).split('/');
+  let node = spec;
+  for (const part of parts) {
+    const key = part.replace(/~1/g, '/').replace(/~0/g, '~');
+    if (node == null || typeof node !== 'object' || !(key in node)) {
+      return undefined;
+    }
+    node = node[key];
+  }
+  return node;
+}
+
+function openapiTypeToJsonSchema(schema, seen = new Set()) {
   if (!schema) return { type: 'string' };
-  if (schema.$ref) return { type: 'object', additionalProperties: true };
+
+  if (schema.$ref) {
+    if (seen.has(schema.$ref)) {
+      return { type: 'object', additionalProperties: true };
+    }
+    const resolved = lookupRef(schema.$ref);
+    if (!resolved) {
+      // Beehiiv ID refs are strings; prefer string over opaque object.
+      return { type: 'string' };
+    }
+    seen.add(schema.$ref);
+    const converted = openapiTypeToJsonSchema(resolved, seen);
+    seen.delete(schema.$ref);
+    return converted;
+  }
+
+  if (Array.isArray(schema.allOf) && schema.allOf.length > 0) {
+    const merged = { type: 'object', properties: {}, required: [] };
+    for (const part of schema.allOf) {
+      const converted = openapiTypeToJsonSchema(part, seen);
+      if (converted.type === 'object' && converted.properties) {
+        Object.assign(merged.properties, converted.properties);
+        if (Array.isArray(converted.required)) {
+          merged.required.push(...converted.required);
+        }
+      } else if (converted.type && converted.type !== 'object') {
+        return converted;
+      }
+    }
+    if (merged.required.length === 0) delete merged.required;
+    else merged.required = [...new Set(merged.required)];
+    return merged;
+  }
+
   if (schema.type === 'array') {
     return {
       type: 'array',
-      items: openapiTypeToJsonSchema(schema.items ?? { type: 'string' }),
+      items: openapiTypeToJsonSchema(schema.items ?? { type: 'string' }, seen),
     };
   }
   if (schema.type === 'integer' || schema.type === 'number') return { type: 'number' };
@@ -35,7 +84,7 @@ function openapiTypeToJsonSchema(schema) {
     const props = {};
     const required = [];
     for (const [key, val] of Object.entries(schema.properties ?? {})) {
-      props[key] = openapiTypeToJsonSchema(val);
+      props[key] = openapiTypeToJsonSchema(val, seen);
       if ((schema.required ?? []).includes(key)) required.push(key);
     }
     return {
@@ -46,6 +95,7 @@ function openapiTypeToJsonSchema(schema) {
     };
   }
   if (schema.enum) return { type: 'string', enum: schema.enum };
+  if (schema.type === 'string' || schema.title) return { type: 'string' };
   return { type: 'string' };
 }
 
@@ -53,6 +103,7 @@ function paramToProperty(param) {
   const schema = param.schema ?? { type: 'string' };
   const prop = openapiTypeToJsonSchema(schema);
   if (param.description) prop.description = cleanSummary(param.description);
+  else if (schema.description) prop.description = cleanSummary(schema.description);
   return prop;
 }
 
@@ -61,6 +112,7 @@ const tools = [];
 for (const [pathTemplate, methods] of Object.entries(spec.paths ?? {})) {
   for (const [method, op] of Object.entries(methods)) {
     if (!['get', 'post', 'put', 'patch', 'delete'].includes(method)) continue;
+    if (!op || typeof op !== 'object' || Array.isArray(op)) continue;
 
     const tag = (op.tags?.[0] ?? 'misc').replace(/^subpackage_/, '');
     const opId = String(op.operationId ?? method).replace(/-/g, '_');
@@ -70,8 +122,22 @@ for (const [pathTemplate, methods] of Object.entries(spec.paths ?? {})) {
     const required = [];
 
     for (const param of op.parameters ?? []) {
+      // Auth is supplied via BEEHIIV_API_KEY — never expose header params as tool args
+      // (they would otherwise be mis-routed into the query string).
+      if (param.in === 'header') continue;
+
       const key = param.name;
-      properties[key] = paramToProperty(param);
+      const prop = paramToProperty(param);
+
+      // publicationId can come from BEEHIIV_PUBLICATION_ID — keep optional for agent UX.
+      if (key === 'publicationId') {
+        const hint =
+          'Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required.';
+        prop.description = prop.description ? `${prop.description} ${hint}` : hint;
+      }
+
+      properties[key] = prop;
+      if (key === 'publicationId') continue;
       if (param.in === 'path' || param.required) required.push(key);
     }
 

@@ -21,19 +21,10 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
-        },
-        "Authorization": {
           "type": "string",
-          "description": "Bearer authentication"
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         }
-      },
-      "required": [
-        "publicationId",
-        "Authorization"
-      ]
+      }
     }
   },
   {
@@ -45,9 +36,8 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
+          "type": "string",
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "limit": {
           "type": "number",
@@ -60,16 +50,8 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
         "name": {
           "type": "string",
           "description": "Optionally filter authors by full name or first name (case-insensitive)."
-        },
-        "Authorization": {
-          "type": "string",
-          "description": "Bearer authentication"
         }
-      },
-      "required": [
-        "publicationId",
-        "Authorization"
-      ]
+      }
     }
   },
   {
@@ -81,23 +63,16 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
+          "type": "string",
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "authorId": {
           "type": "string",
           "description": "The author identifier. This accepts author UUID, full name, or first name."
-        },
-        "Authorization": {
-          "type": "string",
-          "description": "Bearer authentication"
         }
       },
       "required": [
-        "publicationId",
-        "authorId",
-        "Authorization"
+        "authorId"
       ]
     }
   },
@@ -110,18 +85,12 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
+          "type": "string",
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "automationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the automation object"
-        },
-        "Authorization": {
           "type": "string",
-          "description": "Bearer authentication"
+          "description": "The prefixed ID of the automation object"
         },
         "body": {
           "type": "object",
@@ -130,12 +99,10 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
               "type": "string"
             },
             "subscription_id": {
-              "type": "object",
-              "additionalProperties": true
+              "type": "string"
             },
             "double_opt_override": {
-              "type": "object",
-              "additionalProperties": true
+              "type": "string"
             }
           },
           "additionalProperties": true,
@@ -143,9 +110,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
         }
       },
       "required": [
-        "publicationId",
         "automationId",
-        "Authorization",
         "body"
       ]
     }
@@ -159,18 +124,21 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
+          "type": "string",
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "automationId": {
-          "type": "object",
-          "additionalProperties": true,
+          "type": "string",
           "description": "The prefixed ID of the automation object"
         },
         "status": {
-          "type": "object",
-          "additionalProperties": true,
+          "type": "string",
+          "enum": [
+            "in_progress",
+            "completed",
+            "exited_early",
+            "all"
+          ],
           "description": "Optionally filter the results by the automation journey's status."
         },
         "limit": {
@@ -180,16 +148,10 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
         "page": {
           "type": "number",
           "description": "Pagination returns the results in pages. Each page contains the number of results specified by the `limit` (default: 10)."
-        },
-        "Authorization": {
-          "type": "string",
-          "description": "Bearer authentication"
         }
       },
       "required": [
-        "publicationId",
-        "automationId",
-        "Authorization"
+        "automationId"
       ]
     }
   },
@@ -202,30 +164,21 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
+          "type": "string",
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "automationId": {
-          "type": "object",
-          "additionalProperties": true,
+          "type": "string",
           "description": "The prefixed ID of the automation object"
         },
         "automationJourneyId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed automation journey id"
-        },
-        "Authorization": {
           "type": "string",
-          "description": "Bearer authentication"
+          "description": "The prefixed automation journey id"
         }
       },
       "required": [
-        "publicationId",
         "automationId",
-        "automationJourneyId",
-        "Authorization"
+        "automationJourneyId"
       ]
     }
   },
@@ -238,13 +191,14 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
+          "type": "string",
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "expand[]": {
-          "type": "object",
-          "additionalProperties": true,
+          "type": "string",
+          "enum": [
+            "stats"
+          ],
           "description": "Optional list of expandable objects."
         },
         "limit": {
@@ -254,16 +208,8 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
         "page": {
           "type": "number",
           "description": "Pagination returns the results in pages. Each page contains the number of results specified by the `limit` (default: 10).If not specified, results 1-10 from page 1 will be returned."
-        },
-        "Authorization": {
-          "type": "string",
-          "description": "Bearer authentication"
         }
-      },
-      "required": [
-        "publicationId",
-        "Authorization"
-      ]
+      }
     }
   },
   {
@@ -275,13 +221,11 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
+          "type": "string",
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "automationId": {
-          "type": "object",
-          "additionalProperties": true,
+          "type": "string",
           "description": "The prefixed ID of the automation object"
         },
         "limit": {
@@ -295,16 +239,10 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
         "page": {
           "type": "number",
           "description": "**Deprecated**: Use `cursor` instead. Pagination returns the results in pages. Limited to 100 pages maximum."
-        },
-        "Authorization": {
-          "type": "string",
-          "description": "Bearer authentication"
         }
       },
       "required": [
-        "publicationId",
-        "automationId",
-        "Authorization"
+        "automationId"
       ]
     }
   },
@@ -317,29 +255,23 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
+          "type": "string",
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "automationId": {
-          "type": "object",
-          "additionalProperties": true,
+          "type": "string",
           "description": "The prefixed ID of the automation object"
         },
         "expand[]": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "Optional list of expandable objects."
-        },
-        "Authorization": {
           "type": "string",
-          "description": "Bearer authentication"
+          "enum": [
+            "stats"
+          ],
+          "description": "Optional list of expandable objects."
         }
       },
       "required": [
-        "publicationId",
-        "automationId",
-        "Authorization"
+        "automationId"
       ]
     }
   },
@@ -352,13 +284,8 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
-        },
-        "Authorization": {
           "type": "string",
-          "description": "Bearer authentication"
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "body": {
           "type": "object",
@@ -367,6 +294,96 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
               "type": "array",
               "items": {
                 "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  },
+                  "reactivate_existing": {
+                    "type": "boolean"
+                  },
+                  "send_welcome_email": {
+                    "type": "boolean"
+                  },
+                  "utm_source": {
+                    "type": "string"
+                  },
+                  "utm_medium": {
+                    "type": "string"
+                  },
+                  "utm_campaign": {
+                    "type": "string"
+                  },
+                  "utm_term": {
+                    "type": "string"
+                  },
+                  "utm_content": {
+                    "type": "string"
+                  },
+                  "referring_site": {
+                    "type": "string"
+                  },
+                  "referral_code": {
+                    "type": "string"
+                  },
+                  "custom_fields": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "value": {
+                          "type": "string"
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  },
+                  "double_opt_override": {
+                    "type": "string"
+                  },
+                  "tier": {
+                    "type": "string",
+                    "enum": [
+                      "free",
+                      "premium"
+                    ]
+                  },
+                  "premium_tiers": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "premium_tier_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "stripe_customer_id": {
+                    "type": "string"
+                  },
+                  "automation_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "newsletter_list_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "skip_newsletter_list_auto_subscribe": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "email"
+                ],
                 "additionalProperties": true
               }
             }
@@ -379,8 +396,6 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
         }
       },
       "required": [
-        "publicationId",
-        "Authorization",
         "body"
       ]
     }
@@ -394,19 +409,10 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
-        },
-        "Authorization": {
           "type": "string",
-          "description": "Bearer authentication"
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         }
-      },
-      "required": [
-        "publicationId",
-        "Authorization"
-      ]
+      }
     }
   },
   {
@@ -418,13 +424,8 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
-        },
-        "Authorization": {
           "type": "string",
-          "description": "Bearer authentication"
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "body": {
           "type": "object",
@@ -433,6 +434,45 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
               "type": "array",
               "items": {
                 "type": "object",
+                "properties": {
+                  "subscription_id": {
+                    "type": "string"
+                  },
+                  "tier": {
+                    "type": "string",
+                    "enum": [
+                      "free",
+                      "premium"
+                    ]
+                  },
+                  "stripe_customer_id": {
+                    "type": "string"
+                  },
+                  "unsubscribe": {
+                    "type": "boolean"
+                  },
+                  "custom_fields": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "value": {
+                          "type": "string"
+                        },
+                        "delete": {
+                          "type": "boolean"
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  }
+                },
+                "required": [
+                  "subscription_id"
+                ],
                 "additionalProperties": true
               }
             }
@@ -442,8 +482,6 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
         }
       },
       "required": [
-        "publicationId",
-        "Authorization",
         "body"
       ]
     }
@@ -457,13 +495,8 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
-        },
-        "Authorization": {
           "type": "string",
-          "description": "Bearer authentication"
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "body": {
           "type": "object",
@@ -487,8 +520,6 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
         }
       },
       "required": [
-        "publicationId",
-        "Authorization",
         "body"
       ]
     }
@@ -502,13 +533,8 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
-        },
-        "Authorization": {
           "type": "string",
-          "description": "Bearer authentication"
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "body": {
           "type": "object",
@@ -517,6 +543,45 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
               "type": "array",
               "items": {
                 "type": "object",
+                "properties": {
+                  "subscription_id": {
+                    "type": "string"
+                  },
+                  "tier": {
+                    "type": "string",
+                    "enum": [
+                      "free",
+                      "premium"
+                    ]
+                  },
+                  "stripe_customer_id": {
+                    "type": "string"
+                  },
+                  "unsubscribe": {
+                    "type": "boolean"
+                  },
+                  "custom_fields": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "value": {
+                          "type": "string"
+                        },
+                        "delete": {
+                          "type": "boolean"
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  }
+                },
+                "required": [
+                  "subscription_id"
+                ],
                 "additionalProperties": true
               }
             }
@@ -526,8 +591,6 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
         }
       },
       "required": [
-        "publicationId",
-        "Authorization",
         "body"
       ]
     }
@@ -541,13 +604,8 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
-        },
-        "Authorization": {
           "type": "string",
-          "description": "Bearer authentication"
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "body": {
           "type": "object",
@@ -571,8 +629,6 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
         }
       },
       "required": [
-        "publicationId",
-        "Authorization",
         "body"
       ]
     }
@@ -586,23 +642,16 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
+          "type": "string",
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "id": {
           "type": "string",
           "description": "The ID of the Subscription Update object"
-        },
-        "Authorization": {
-          "type": "string",
-          "description": "Bearer authentication"
         }
       },
       "required": [
-        "publicationId",
-        "id",
-        "Authorization"
+        "id"
       ]
     }
   },
@@ -615,9 +664,8 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
+          "type": "string",
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "limit": {
           "type": "number",
@@ -632,19 +680,13 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
           "description": "**Offset-based pagination (deprecated)**: Page number for offset-based pagination. Please migrate to cursor-based pagination using the `cursor` parameter. If not specified, results 1-10 from page 1 will be returned."
         },
         "purpose": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "Filter condition sets by purpose. When not specified, all active condition sets are returned."
-        },
-        "Authorization": {
           "type": "string",
-          "description": "Bearer authentication"
+          "enum": [
+            "dynamic_content"
+          ],
+          "description": "Filter condition sets by purpose. When not specified, all active condition sets are returned."
         }
-      },
-      "required": [
-        "publicationId",
-        "Authorization"
-      ]
+      }
     }
   },
   {
@@ -656,9 +698,8 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
+          "type": "string",
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "conditionSetId": {
           "type": "string",
@@ -667,20 +708,16 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
         "expand[]": {
           "type": "array",
           "items": {
-            "type": "object",
-            "additionalProperties": true
+            "type": "string",
+            "enum": [
+              "stats"
+            ]
           },
           "description": "Optionally expand the response to include additional data. `stats` - Calculates and returns the active subscriber count for this condition set synchronously."
-        },
-        "Authorization": {
-          "type": "string",
-          "description": "Bearer authentication"
         }
       },
       "required": [
-        "publicationId",
-        "conditionSetId",
-        "Authorization"
+        "conditionSetId"
       ]
     }
   },
@@ -693,20 +730,23 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
-        },
-        "Authorization": {
           "type": "string",
-          "description": "Bearer authentication"
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "body": {
           "type": "object",
           "properties": {
             "kind": {
-              "type": "object",
-              "additionalProperties": true
+              "type": "string",
+              "enum": [
+                "string",
+                "integer",
+                "boolean",
+                "date",
+                "datetime",
+                "list",
+                "double"
+              ]
             },
             "display": {
               "type": "string"
@@ -721,8 +761,6 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
         }
       },
       "required": [
-        "publicationId",
-        "Authorization",
         "body"
       ]
     }
@@ -736,23 +774,16 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
+          "type": "string",
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "id": {
           "type": "string",
           "description": "The ID of the Custom Fields object"
-        },
-        "Authorization": {
-          "type": "string",
-          "description": "Bearer authentication"
         }
       },
       "required": [
-        "publicationId",
-        "id",
-        "Authorization"
+        "id"
       ]
     }
   },
@@ -765,19 +796,10 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
-        },
-        "Authorization": {
           "type": "string",
-          "description": "Bearer authentication"
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         }
-      },
-      "required": [
-        "publicationId",
-        "Authorization"
-      ]
+      }
     }
   },
   {
@@ -789,17 +811,12 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
+          "type": "string",
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "id": {
           "type": "string",
           "description": "The ID of the Custom Fields object"
-        },
-        "Authorization": {
-          "type": "string",
-          "description": "Bearer authentication"
         },
         "body": {
           "type": "object",
@@ -813,9 +830,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
         }
       },
       "required": [
-        "publicationId",
         "id",
-        "Authorization",
         "body"
       ]
     }
@@ -829,17 +844,12 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
+          "type": "string",
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "id": {
           "type": "string",
           "description": "The ID of the Custom Fields object"
-        },
-        "Authorization": {
-          "type": "string",
-          "description": "Bearer authentication"
         },
         "body": {
           "type": "object",
@@ -853,9 +863,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
         }
       },
       "required": [
-        "publicationId",
         "id",
-        "Authorization",
         "body"
       ]
     }
@@ -869,23 +877,16 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
+          "type": "string",
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "id": {
           "type": "string",
           "description": "The ID of the Custom Fields object"
-        },
-        "Authorization": {
-          "type": "string",
-          "description": "Bearer authentication"
         }
       },
       "required": [
-        "publicationId",
-        "id",
-        "Authorization"
+        "id"
       ]
     }
   },
@@ -898,13 +899,8 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
-        },
-        "Authorization": {
           "type": "string",
-          "description": "Bearer authentication"
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "body": {
           "type": "object",
@@ -921,8 +917,6 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
         }
       },
       "required": [
-        "publicationId",
-        "Authorization",
         "body"
       ]
     }
@@ -936,19 +930,10 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
-        },
-        "Authorization": {
           "type": "string",
-          "description": "Bearer authentication"
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         }
-      },
-      "required": [
-        "publicationId",
-        "Authorization"
-      ]
+      }
     }
   },
   {
@@ -960,23 +945,16 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
+          "type": "string",
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "id": {
           "type": "string",
           "description": "The ID of the data deletion request"
-        },
-        "Authorization": {
-          "type": "string",
-          "description": "Bearer authentication"
         }
       },
       "required": [
-        "publicationId",
-        "id",
-        "Authorization"
+        "id"
       ]
     }
   },
@@ -989,42 +967,44 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true
+          "type": "string",
+          "description": "Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "start_date": {
           "type": "string",
           "description": "The starting date for the engagement metrics in `YYYY-MM-DD` format. Defaults to 1 day ago if not provided."
         },
         "number_of_days": {
-          "type": "object",
-          "additionalProperties": true,
+          "type": "number",
           "description": "The number of days to return engagement metrics for, starting from `start_date`. Must be between 1 and 31. Defaults to `1` if not provided."
         },
         "granularity": {
-          "type": "object",
-          "additionalProperties": true,
+          "type": "string",
+          "enum": [
+            "day",
+            "week",
+            "month"
+          ],
           "description": "The granularity at which to report the engagement metrics. Defaults to `day` if not provided."
         },
         "email_type": {
-          "type": "object",
-          "additionalProperties": true,
+          "type": "string",
+          "enum": [
+            "all",
+            "post",
+            "message"
+          ],
           "description": "Filter engagement metrics by email type. If omitted, all email engagement is included. `post`: Only post emails. `message`: Only automated and system-generated emails."
         },
         "direction": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The direction that the results are sorted in. Defaults to `asc`. `asc`: Oldest to newest `desc`: Newest to oldest"
-        },
-        "Authorization": {
           "type": "string",
-          "description": "Bearer authentication"
+          "enum": [
+            "asc",
+            "desc"
+          ],
+          "description": "The direction that the results are sorted in. Defaults to `asc`. `asc`: Oldest to newest `desc`: Newest to oldest"
         }
-      },
-      "required": [
-        "publicationId",
-        "Authorization"
-      ]
+      }
     }
   },
   {
@@ -1036,9 +1016,8 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
+          "type": "string",
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "limit": {
           "type": "number",
@@ -1049,19 +1028,14 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
           "description": "Pagination returns the results in pages. Each page contains the number of results specified by the `limit` (default: 10).If not specified, results 1-10 from page 1 will be returned."
         },
         "direction": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The direction that the results are sorted in. Defaults to asc `asc` - Ascending, sorts from smallest to largest. `desc` - Descending, sorts from largest to smallest."
-        },
-        "Authorization": {
           "type": "string",
-          "description": "Bearer authentication"
+          "enum": [
+            "asc",
+            "desc"
+          ],
+          "description": "The direction that the results are sorted in. Defaults to asc `asc` - Ascending, sorts from smallest to largest. `desc` - Descending, sorts from largest to smallest."
         }
-      },
-      "required": [
-        "publicationId",
-        "Authorization"
-      ]
+      }
     }
   },
   {
@@ -1073,24 +1047,16 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
+          "type": "string",
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "newsletterListId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the newsletter list object"
-        },
-        "Authorization": {
           "type": "string",
-          "description": "Bearer authentication"
+          "description": "The prefixed ID of the newsletter list object"
         }
       },
       "required": [
-        "publicationId",
-        "newsletterListId",
-        "Authorization"
+        "newsletterListId"
       ]
     }
   },
@@ -1103,25 +1069,18 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
+          "type": "string",
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "newsletterListId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the newsletter list object"
-        },
-        "Authorization": {
           "type": "string",
-          "description": "Bearer authentication"
+          "description": "The prefixed ID of the newsletter list object"
         },
         "body": {
           "type": "object",
           "properties": {
             "subscription_id": {
-              "type": "object",
-              "additionalProperties": true
+              "type": "string"
             },
             "email": {
               "type": "string"
@@ -1132,9 +1091,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
         }
       },
       "required": [
-        "publicationId",
         "newsletterListId",
-        "Authorization",
         "body"
       ]
     }
@@ -1148,13 +1105,11 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
+          "type": "string",
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "newsletterListId": {
-          "type": "object",
-          "additionalProperties": true,
+          "type": "string",
           "description": "The prefixed ID of the newsletter list object"
         },
         "limit": {
@@ -1170,19 +1125,16 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
           "description": "**Offset-based pagination (deprecated)**: Page number for offset-based pagination. Please migrate to cursor-based pagination using the `cursor` parameter. If not specified, results 1-10 from page 1 will be returned."
         },
         "direction": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The direction that the results are sorted in. Defaults to asc `asc` - Ascending, sorts from smallest to largest. `desc` - Descending, sorts from largest to smallest."
-        },
-        "Authorization": {
           "type": "string",
-          "description": "Bearer authentication"
+          "enum": [
+            "asc",
+            "desc"
+          ],
+          "description": "The direction that the results are sorted in. Defaults to asc `asc` - Ascending, sorts from smallest to largest. `desc` - Descending, sorts from largest to smallest."
         }
       },
       "required": [
-        "publicationId",
-        "newsletterListId",
-        "Authorization"
+        "newsletterListId"
       ]
     }
   },
@@ -1195,30 +1147,21 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
+          "type": "string",
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "newsletterListId": {
-          "type": "object",
-          "additionalProperties": true,
+          "type": "string",
           "description": "The prefixed ID of the newsletter list object"
         },
         "newsletterListSubscriptionId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the newsletter list subscription object"
-        },
-        "Authorization": {
           "type": "string",
-          "description": "Bearer authentication"
+          "description": "The prefixed ID of the newsletter list subscription object"
         }
       },
       "required": [
-        "publicationId",
         "newsletterListId",
-        "newsletterListSubscriptionId",
-        "Authorization"
+        "newsletterListSubscriptionId"
       ]
     }
   },
@@ -1231,23 +1174,16 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
+          "type": "string",
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "newsletterListId": {
-          "type": "object",
-          "additionalProperties": true,
+          "type": "string",
           "description": "The prefixed ID of the newsletter list object"
         },
         "newsletterListSubscriptionId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the newsletter list subscription object"
-        },
-        "Authorization": {
           "type": "string",
-          "description": "Bearer authentication"
+          "description": "The prefixed ID of the newsletter list subscription object"
         },
         "body": {
           "type": "object",
@@ -1261,10 +1197,8 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
         }
       },
       "required": [
-        "publicationId",
         "newsletterListId",
         "newsletterListSubscriptionId",
-        "Authorization",
         "body"
       ]
     }
@@ -1278,23 +1212,16 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
+          "type": "string",
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "newsletterListId": {
-          "type": "object",
-          "additionalProperties": true,
+          "type": "string",
           "description": "The prefixed ID of the newsletter list object"
         },
         "subscriptionId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the subscription"
-        },
-        "Authorization": {
           "type": "string",
-          "description": "Bearer authentication"
+          "description": "The prefixed ID of the subscription"
         },
         "body": {
           "type": "object",
@@ -1308,10 +1235,8 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
         }
       },
       "required": [
-        "publicationId",
         "newsletterListId",
         "subscriptionId",
-        "Authorization",
         "body"
       ]
     }
@@ -1323,15 +1248,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
     "pathTemplate": "/users/identify",
     "inputSchema": {
       "type": "object",
-      "properties": {
-        "Authorization": {
-          "type": "string",
-          "description": "Bearer authentication"
-        }
-      },
-      "required": [
-        "Authorization"
-      ]
+      "properties": {}
     }
   },
   {
@@ -1343,9 +1260,8 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
+          "type": "string",
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "limit": {
           "type": "number",
@@ -1360,36 +1276,38 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
           "description": "**Offset-based pagination (deprecated)**: Page number for offset-based pagination. Please migrate to cursor-based pagination using the `cursor` parameter. If not specified, results 1-10 from page 1 will be returned."
         },
         "order_by": {
-          "type": "object",
-          "additionalProperties": true,
+          "type": "string",
+          "enum": [
+            "created",
+            "name"
+          ],
           "description": "The field that the results are sorted by. Defaults to created. `created` - The time the poll was created. `name` - The name of the poll."
         },
         "direction": {
-          "type": "object",
-          "additionalProperties": true,
+          "type": "string",
+          "enum": [
+            "asc",
+            "desc"
+          ],
           "description": "The direction that the results are sorted in. Defaults to asc. `asc` - Ascending, sorts from smallest to largest. `desc` - Descending, sorts from largest to smallest."
         },
         "expand[]": {
           "type": "array",
           "items": {
-            "type": "object",
-            "additionalProperties": true
+            "type": "string",
+            "enum": [
+              "stats",
+              "poll_responses",
+              "trivia_answer"
+            ]
           },
           "description": "Optionally expand the response to include additional data. `stats` - Returns aggregate vote counts per choice and total completions. `poll_responses` - Returns up to 10 most recent subscriber responses. Use /polls/{pollId}/responses for paginated access to all responses. `trivia_answer` - Returns the correct answer for trivia-type polls."
         },
         "post_id": {
           "type": "string",
           "description": "Filter to only return polls that were embedded in the specified post. Accepts a prefixed post ID (e.g. `post_abc123`)."
-        },
-        "Authorization": {
-          "type": "string",
-          "description": "Bearer authentication"
         }
-      },
-      "required": [
-        "publicationId",
-        "Authorization"
-      ]
+      }
     }
   },
   {
@@ -1401,13 +1319,11 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
+          "type": "string",
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "pollId": {
-          "type": "object",
-          "additionalProperties": true,
+          "type": "string",
           "description": "The prefixed ID of the poll object"
         },
         "limit": {
@@ -1423,36 +1339,37 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
           "description": "**Offset-based pagination (deprecated)**: Page number for offset-based pagination."
         },
         "order_by": {
-          "type": "object",
-          "additionalProperties": true,
+          "type": "string",
+          "enum": [
+            "created"
+          ],
           "description": "The field that the results are sorted by. Defaults to created."
         },
         "direction": {
-          "type": "object",
-          "additionalProperties": true,
+          "type": "string",
+          "enum": [
+            "asc",
+            "desc"
+          ],
           "description": "The direction that the results are sorted in. Defaults to asc. `asc` - Ascending, sorts from smallest to largest. `desc` - Descending, sorts from largest to smallest."
         },
         "expand[]": {
           "type": "array",
           "items": {
-            "type": "object",
-            "additionalProperties": true
+            "type": "string",
+            "enum": [
+              "post"
+            ]
           },
           "description": "Optionally expand the response to include additional data. `post` - Returns the post title and publication date for the post where each response was collected."
         },
         "post_id": {
           "type": "string",
           "description": "Filter to only return responses collected via the specified post. Accepts a prefixed post ID (e.g. `post_abc123`)."
-        },
-        "Authorization": {
-          "type": "string",
-          "description": "Bearer authentication"
         }
       },
       "required": [
-        "publicationId",
-        "pollId",
-        "Authorization"
+        "pollId"
       ]
     }
   },
@@ -1465,32 +1382,28 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
+          "type": "string",
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "pollId": {
-          "type": "object",
-          "additionalProperties": true,
+          "type": "string",
           "description": "The prefixed ID of the poll object"
         },
         "expand[]": {
           "type": "array",
           "items": {
-            "type": "object",
-            "additionalProperties": true
+            "type": "string",
+            "enum": [
+              "stats",
+              "poll_responses",
+              "trivia_answer"
+            ]
           },
           "description": "Optionally expand the response to include additional data. `stats` - Returns aggregate vote counts per choice and total completions. `poll_responses` - Returns up to 10 most recent subscriber responses. Use /polls/{pollId}/responses for paginated access to all responses. `trivia_answer` - Returns the correct answer for trivia-type polls."
-        },
-        "Authorization": {
-          "type": "string",
-          "description": "Bearer authentication"
         }
       },
       "required": [
-        "publicationId",
-        "pollId",
-        "Authorization"
+        "pollId"
       ]
     }
   },
@@ -1503,23 +1416,36 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
+          "type": "string",
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "audience": {
-          "type": "object",
-          "additionalProperties": true,
+          "type": "string",
+          "enum": [
+            "free",
+            "premium",
+            "all"
+          ],
           "description": "Optionally filter the results by audience"
         },
         "platform": {
-          "type": "object",
-          "additionalProperties": true,
+          "type": "string",
+          "enum": [
+            "web",
+            "email",
+            "both",
+            "all"
+          ],
           "description": "Optionally filter the results by platform.`web` - Posts only published to web.`email` - Posts only published to email.`both` - Posts published to email and web.`all` - Does not restrict results by platform."
         },
         "status": {
-          "type": "object",
-          "additionalProperties": true,
+          "type": "string",
+          "enum": [
+            "draft",
+            "confirmed",
+            "archived",
+            "all"
+          ],
           "description": "Optionally filter the results by the status of the post.`draft` - not been scheduled.`confirmed` - The post will be active after the `scheduled_at`.`archived` - The post is no longer active.`all` - Does not restrict results by status."
         },
         "content_tags[]": {
@@ -1537,19 +1463,15 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
           "description": "Optionally filter posts by their authors. Adding an author name will return any post with that author associated to it (case-insensitive).Example: Filtering for `authors: [\"John Doe\",\"Jane Smith\"]` will return results of posts that have *either* John Doe or Jane Smith as authors."
         },
         "hidden_from_feed": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "Optionally filter the results by the `hidden_from_feed` attribute of the post.`all` - Does not restrict results by `hidden_from_feed`.`true` - Only return posts hidden from the feed.`false` - Only return posts that are visible on the feed."
-        },
-        "Authorization": {
           "type": "string",
-          "description": "Bearer authentication"
+          "enum": [
+            "all",
+            "true",
+            "false"
+          ],
+          "description": "Optionally filter the results by the `hidden_from_feed` attribute of the post.`all` - Does not restrict results by `hidden_from_feed`.`true` - Only return posts hidden from the feed.`false` - Only return posts that are visible on the feed."
         }
-      },
-      "required": [
-        "publicationId",
-        "Authorization"
-      ]
+      }
     }
   },
   {
@@ -1561,13 +1483,8 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
-        },
-        "Authorization": {
           "type": "string",
-          "description": "Bearer authentication"
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "body": {
           "type": "object",
@@ -1575,8 +1492,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
             "blocks": {
               "type": "array",
               "items": {
-                "type": "object",
-                "additionalProperties": true
+                "type": "string"
               }
             },
             "body_content": {
@@ -1589,12 +1505,14 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
               "type": "string"
             },
             "post_template_id": {
-              "type": "object",
-              "additionalProperties": true
+              "type": "string"
             },
             "status": {
-              "type": "object",
-              "additionalProperties": true
+              "type": "string",
+              "enum": [
+                "draft",
+                "confirmed"
+              ]
             },
             "scheduled_at": {
               "type": "string"
@@ -1603,33 +1521,162 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
               "type": "boolean"
             },
             "email_capture_type_override": {
-              "type": "object",
-              "additionalProperties": true
+              "type": "string",
+              "enum": [
+                "none",
+                "gated",
+                "popup"
+              ]
             },
             "override_scheduled_at": {
               "type": "string"
             },
             "social_share": {
-              "type": "object",
-              "additionalProperties": true
+              "type": "string",
+              "enum": [
+                "comments_and_likes_only",
+                "with_comments_and_likes",
+                "top",
+                "none"
+              ]
             },
             "thumbnail_image_url": {
               "type": "string"
             },
             "recipients": {
               "type": "object",
+              "properties": {
+                "web": {
+                  "type": "object",
+                  "properties": {
+                    "tier_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "include_segment_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "exclude_segment_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "additionalProperties": true
+                },
+                "email": {
+                  "type": "object",
+                  "properties": {
+                    "tier_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "include_segment_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "exclude_segment_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "additionalProperties": true
+                }
+              },
+              "required": [
+                "web",
+                "email"
+              ],
               "additionalProperties": true
             },
             "email_settings": {
               "type": "object",
+              "properties": {
+                "from_address": {
+                  "type": "string"
+                },
+                "custom_live_url": {
+                  "type": "string"
+                },
+                "display_title_in_email": {
+                  "type": "boolean"
+                },
+                "display_byline_in_email": {
+                  "type": "boolean"
+                },
+                "display_subtitle_in_email": {
+                  "type": "boolean"
+                },
+                "email_header_engagement_buttons": {
+                  "type": "string"
+                },
+                "email_header_social_share": {
+                  "type": "string"
+                },
+                "email_preview_text": {
+                  "type": "string"
+                },
+                "email_subject_line": {
+                  "type": "string"
+                }
+              },
               "additionalProperties": true
             },
             "web_settings": {
               "type": "object",
+              "properties": {
+                "display_thumbnail_on_web": {
+                  "type": "boolean"
+                },
+                "hide_from_feed": {
+                  "type": "boolean"
+                },
+                "paywall_break_price_id": {
+                  "type": "string"
+                },
+                "paywall_id": {
+                  "type": "string"
+                },
+                "slug": {
+                  "type": "string"
+                }
+              },
               "additionalProperties": true
             },
             "seo_settings": {
               "type": "object",
+              "properties": {
+                "default_description": {
+                  "type": "string"
+                },
+                "default_title": {
+                  "type": "string"
+                },
+                "og_description": {
+                  "type": "string"
+                },
+                "og_title": {
+                  "type": "string"
+                },
+                "twitter_description": {
+                  "type": "string"
+                },
+                "twitter_title": {
+                  "type": "string"
+                }
+              },
               "additionalProperties": true
             },
             "content_tags": {
@@ -1660,8 +1707,6 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
         }
       },
       "required": [
-        "publicationId",
-        "Authorization",
         "body"
       ]
     }
@@ -1675,24 +1720,16 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
+          "type": "string",
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "postId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the post object"
-        },
-        "Authorization": {
           "type": "string",
-          "description": "Bearer authentication"
+          "description": "The prefixed ID of the post object"
         }
       },
       "required": [
-        "publicationId",
-        "postId",
-        "Authorization"
+        "postId"
       ]
     }
   },
@@ -1705,31 +1742,51 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
+          "type": "string",
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "expand": {
           "type": "array",
           "items": {
-            "type": "object",
-            "additionalProperties": true
+            "type": "string",
+            "enum": [
+              "stats",
+              "free_web_content",
+              "free_email_content",
+              "free_rss_content",
+              "premium_web_content",
+              "premium_email_content"
+            ]
           },
           "description": "Optionally expand the results by adding additional information. `stats` - Adds statistics about the post(s). `free_web_content` - Adds the web HTML rendered to a free reader. `free_email_content` - Adds the email HTML rendered to a free reader. `free_rss_content` - Adds the RSS feed HTML. `premium_web_content` - Adds the web HTML rendered to a premium reader. `premium_email_content` - Adds the email HTML rendered to a premium reader."
         },
         "audience": {
-          "type": "object",
-          "additionalProperties": true,
+          "type": "string",
+          "enum": [
+            "free",
+            "premium",
+            "all"
+          ],
           "description": "Optionally filter the results by audience"
         },
         "platform": {
-          "type": "object",
-          "additionalProperties": true,
+          "type": "string",
+          "enum": [
+            "web",
+            "email",
+            "both",
+            "all"
+          ],
           "description": "Optionally filter the results by platform.`web` - Posts only published to web.`email` - Posts only published to email.`both` - Posts published to email and web.`all` - Does not restrict results by platform."
         },
         "status": {
-          "type": "object",
-          "additionalProperties": true,
+          "type": "string",
+          "enum": [
+            "draft",
+            "confirmed",
+            "archived",
+            "all"
+          ],
           "description": "Optionally filter the results by the status of the post.`draft` - not been scheduled.`confirmed` - The post will be active after the `scheduled_at`.`archived` - The post is no longer active.`all` - Does not restrict results by status."
         },
         "content_tags[]": {
@@ -1769,29 +1826,32 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
           "description": "Pagination returns the results in pages. Each page contains the number of results specified by the `limit` (default: 10).If not specified, results 1-10 from page 1 will be returned."
         },
         "order_by": {
-          "type": "object",
-          "additionalProperties": true,
+          "type": "string",
+          "enum": [
+            "created",
+            "publish_date",
+            "displayed_date"
+          ],
           "description": "The field that the results are sorted by. Defaults to created `created` - The time in which the post was first created. `publish_date` - The time the post was set to be published. `displayed_date` - The time displayed in place of the `publish_date`. If no `displayed_date` was set, it will default to the `publish_date`"
         },
         "direction": {
-          "type": "object",
-          "additionalProperties": true,
+          "type": "string",
+          "enum": [
+            "asc",
+            "desc"
+          ],
           "description": "The direction that the results are sorted in. Defaults to asc `asc` - Ascending, sorts from smallest to largest. `desc` - Descending, sorts from largest to smallest."
         },
         "hidden_from_feed": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "Optionally filter the results by the `hidden_from_feed` attribute of the post.`all` - Does not restrict results by `hidden_from_feed`.`true` - Only return posts hidden from the feed.`false` - Only return posts that are visible on the feed."
-        },
-        "Authorization": {
           "type": "string",
-          "description": "Bearer authentication"
+          "enum": [
+            "all",
+            "true",
+            "false"
+          ],
+          "description": "Optionally filter the results by the `hidden_from_feed` attribute of the post.`all` - Does not restrict results by `hidden_from_feed`.`true` - Only return posts hidden from the feed.`false` - Only return posts that are visible on the feed."
         }
-      },
-      "required": [
-        "publicationId",
-        "Authorization"
-      ]
+      }
     }
   },
   {
@@ -1803,20 +1863,25 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
+          "type": "string",
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "postId": {
-          "type": "object",
-          "additionalProperties": true,
+          "type": "string",
           "description": "The prefixed ID of the post object"
         },
         "expand": {
           "type": "array",
           "items": {
-            "type": "object",
-            "additionalProperties": true
+            "type": "string",
+            "enum": [
+              "stats",
+              "free_web_content",
+              "free_email_content",
+              "free_rss_content",
+              "premium_web_content",
+              "premium_email_content"
+            ]
           },
           "description": "Optionally expand the results by adding additional information. `stats` - Adds statistics about the post(s). `free_web_content` - Adds the web HTML rendered to a free reader. `free_email_content` - Adds the email HTML rendered to a free reader. `free_rss_content` - Adds the RSS feed HTML. `premium_web_content` - Adds the web HTML rendered to a premium reader. `premium_email_content` - Adds the email HTML rendered to a premium reader."
         },
@@ -1826,16 +1891,10 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
             "type": "string"
           },
           "description": "Scope any expanded content output to the specified premium tiers. This takes in an array of Display Names of the premium tiers. Note: This is case insensitive."
-        },
-        "Authorization": {
-          "type": "string",
-          "description": "Bearer authentication"
         }
       },
       "required": [
-        "publicationId",
-        "postId",
-        "Authorization"
+        "postId"
       ]
     }
   },
@@ -1848,18 +1907,12 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
+          "type": "string",
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "postId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the post object"
-        },
-        "Authorization": {
           "type": "string",
-          "description": "Bearer authentication"
+          "description": "The prefixed ID of the post object"
         },
         "body": {
           "type": "object",
@@ -1879,9 +1932,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
         }
       },
       "required": [
-        "publicationId",
         "postId",
-        "Authorization",
         "body"
       ]
     }
@@ -1895,18 +1946,12 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
+          "type": "string",
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "postId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the post to update"
-        },
-        "Authorization": {
           "type": "string",
-          "description": "Bearer authentication"
+          "description": "The prefixed ID of the post to update"
         },
         "body": {
           "type": "object",
@@ -1914,8 +1959,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
             "blocks": {
               "type": "array",
               "items": {
-                "type": "object",
-                "additionalProperties": true
+                "type": "string"
               }
             },
             "body_content": {
@@ -1934,29 +1978,104 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
               "type": "boolean"
             },
             "email_capture_type_override": {
-              "type": "object",
-              "additionalProperties": true
+              "type": "string",
+              "enum": [
+                "none",
+                "gated",
+                "popup"
+              ]
             },
             "override_scheduled_at": {
               "type": "string"
             },
             "social_share": {
-              "type": "object",
-              "additionalProperties": true
+              "type": "string",
+              "enum": [
+                "comments_and_likes_only",
+                "with_comments_and_likes",
+                "top",
+                "none"
+              ]
             },
             "thumbnail_image_url": {
               "type": "string"
             },
             "email_settings": {
               "type": "object",
+              "properties": {
+                "from_address": {
+                  "type": "string"
+                },
+                "custom_live_url": {
+                  "type": "string"
+                },
+                "display_title_in_email": {
+                  "type": "boolean"
+                },
+                "display_byline_in_email": {
+                  "type": "boolean"
+                },
+                "display_subtitle_in_email": {
+                  "type": "boolean"
+                },
+                "email_header_engagement_buttons": {
+                  "type": "string"
+                },
+                "email_header_social_share": {
+                  "type": "string"
+                },
+                "email_preview_text": {
+                  "type": "string"
+                },
+                "email_subject_line": {
+                  "type": "string"
+                }
+              },
               "additionalProperties": true
             },
             "web_settings": {
               "type": "object",
+              "properties": {
+                "display_thumbnail_on_web": {
+                  "type": "boolean"
+                },
+                "hide_from_feed": {
+                  "type": "boolean"
+                },
+                "paywall_break_price_id": {
+                  "type": "string"
+                },
+                "paywall_id": {
+                  "type": "string"
+                },
+                "slug": {
+                  "type": "string"
+                }
+              },
               "additionalProperties": true
             },
             "seo_settings": {
               "type": "object",
+              "properties": {
+                "default_description": {
+                  "type": "string"
+                },
+                "default_title": {
+                  "type": "string"
+                },
+                "og_description": {
+                  "type": "string"
+                },
+                "og_title": {
+                  "type": "string"
+                },
+                "twitter_description": {
+                  "type": "string"
+                },
+                "twitter_title": {
+                  "type": "string"
+                }
+              },
               "additionalProperties": true
             },
             "content_tags": {
@@ -1971,9 +2090,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
         }
       },
       "required": [
-        "publicationId",
         "postId",
-        "Authorization",
         "body"
       ]
     }
@@ -1987,9 +2104,8 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
+          "type": "string",
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "limit": {
           "type": "number",
@@ -2000,23 +2116,18 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
           "description": "Pagination returns the results in pages. Each page contains the number of results specified by the `limit` (default: 10).If not specified, results 1-10 from page 1 will be returned."
         },
         "order": {
-          "type": "object",
-          "additionalProperties": true,
+          "type": "string",
+          "enum": [
+            "asc",
+            "desc"
+          ],
           "description": "The direction of the request. Defaults to `asc`."
         },
         "order_by": {
           "type": "string",
           "description": "The field to order by. Defaults to `created`."
-        },
-        "Authorization": {
-          "type": "string",
-          "description": "Bearer authentication"
         }
-      },
-      "required": [
-        "publicationId",
-        "Authorization"
-      ]
+      }
     }
   },
   {
@@ -2030,8 +2141,18 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
         "expand": {
           "type": "array",
           "items": {
-            "type": "object",
-            "additionalProperties": true
+            "type": "string",
+            "enum": [
+              "stats",
+              "stat_active_subscriptions",
+              "stat_active_premium_subscriptions",
+              "stat_active_free_subscriptions",
+              "stat_average_open_rate",
+              "stat_average_click_rate",
+              "stat_total_sent",
+              "stat_total_unique_opened",
+              "stat_total_clicked"
+            ]
           },
           "description": "Optionally expand the results by adding additional information like subscription counts and engagement stats."
         },
@@ -2044,23 +2165,22 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
           "description": "Pagination returns the results in pages. Each page contains the number of results specified by the `limit` (default: 10).If not specified, results 1-10 from page 1 will be returned."
         },
         "direction": {
-          "type": "object",
-          "additionalProperties": true,
+          "type": "string",
+          "enum": [
+            "asc",
+            "desc"
+          ],
           "description": "The direction that the results are sorted in. Defaults to asc `asc` - Ascending, sorts from smallest to largest. `desc` - Descending, sorts from largest to smallest."
         },
         "order_by": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The field that the results are sorted by. Defaults to created `created` - The time in which the publication was first created. `name` - The name of the publication."
-        },
-        "Authorization": {
           "type": "string",
-          "description": "Bearer authentication"
+          "enum": [
+            "created",
+            "name"
+          ],
+          "description": "The field that the results are sorted by. Defaults to created `created` - The time in which the publication was first created. `name` - The name of the publication."
         }
-      },
-      "required": [
-        "Authorization"
-      ]
+      }
     }
   },
   {
@@ -2072,27 +2192,28 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
+          "type": "string",
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "expand": {
           "type": "array",
           "items": {
-            "type": "object",
-            "additionalProperties": true
+            "type": "string",
+            "enum": [
+              "stats",
+              "stat_active_subscriptions",
+              "stat_active_premium_subscriptions",
+              "stat_active_free_subscriptions",
+              "stat_average_open_rate",
+              "stat_average_click_rate",
+              "stat_total_sent",
+              "stat_total_unique_opened",
+              "stat_total_clicked"
+            ]
           },
           "description": "Optionally expand the results by adding additional information like subscription counts and engagement stats."
-        },
-        "Authorization": {
-          "type": "string",
-          "description": "Bearer authentication"
         }
-      },
-      "required": [
-        "publicationId",
-        "Authorization"
-      ]
+      }
     }
   },
   {
@@ -2104,9 +2225,8 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
+          "type": "string",
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "limit": {
           "type": "number",
@@ -2115,16 +2235,8 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
         "page": {
           "type": "number",
           "description": "Pagination returns the results in pages. Each page contains the number of results specified by the `limit` (default: 10).If not specified, results 1-10 from page 1 will be returned."
-        },
-        "Authorization": {
-          "type": "string",
-          "description": "Bearer authentication"
         }
-      },
-      "required": [
-        "publicationId",
-        "Authorization"
-      ]
+      }
     }
   },
   {
@@ -2136,13 +2248,8 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
-        },
-        "Authorization": {
           "type": "string",
-          "description": "Bearer authentication"
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "body": {
           "type": "object",
@@ -2151,8 +2258,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
               "type": "string"
             },
             "input": {
-              "type": "object",
-              "additionalProperties": true
+              "type": "string"
             }
           },
           "required": [
@@ -2164,8 +2270,6 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
         }
       },
       "required": [
-        "publicationId",
-        "Authorization",
         "body"
       ]
     }
@@ -2179,24 +2283,16 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
+          "type": "string",
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "segmentId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the segment object"
-        },
-        "Authorization": {
           "type": "string",
-          "description": "Bearer authentication"
+          "description": "The prefixed ID of the segment object"
         }
       },
       "required": [
-        "publicationId",
-        "segmentId",
-        "Authorization"
+        "segmentId"
       ]
     }
   },
@@ -2209,13 +2305,11 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
+          "type": "string",
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "segmentId": {
-          "type": "object",
-          "additionalProperties": true,
+          "type": "string",
           "description": "The prefixed ID of the segment object"
         },
         "limit": {
@@ -2225,16 +2319,10 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
         "page": {
           "type": "number",
           "description": "Pagination returns the results in pages. Each page contains the number of results specified by the `limit` (default: 10).If not specified, results 1-10 from page 1 will be returned."
-        },
-        "Authorization": {
-          "type": "string",
-          "description": "Bearer authentication"
         }
       },
       "required": [
-        "publicationId",
-        "segmentId",
-        "Authorization"
+        "segmentId"
       ]
     }
   },
@@ -2247,18 +2335,28 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
+          "type": "string",
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "type": {
-          "type": "object",
-          "additionalProperties": true,
+          "type": "string",
+          "enum": [
+            "dynamic",
+            "static",
+            "manual",
+            "all"
+          ],
           "description": "Optionally filter the results by the segment's type."
         },
         "status": {
-          "type": "object",
-          "additionalProperties": true,
+          "type": "string",
+          "enum": [
+            "pending",
+            "processing",
+            "completed",
+            "failed",
+            "all"
+          ],
           "description": "Optionally filter the results by the segment's status."
         },
         "limit": {
@@ -2270,32 +2368,32 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
           "description": "Pagination returns the results in pages. Each page contains the number of results specified by the `limit` (default: 10).If not specified, results 1-10 from page 1 will be returned."
         },
         "order_by": {
-          "type": "object",
-          "additionalProperties": true,
+          "type": "string",
+          "enum": [
+            "created",
+            "last_calculated"
+          ],
           "description": "The field that the results are sorted by. Defaults to created `created` - The time in which the segment was first created. `last_calculated` - The time that the segment last completed calculation. Measured in seconds since the Unix epoch."
         },
         "direction": {
-          "type": "object",
-          "additionalProperties": true,
+          "type": "string",
+          "enum": [
+            "asc",
+            "desc"
+          ],
           "description": "The direction that the results are sorted in. Defaults to asc `asc` - Ascending, sorts from smallest to largest. `desc` - Descending, sorts from largest to smallest."
         },
         "expand[]": {
           "type": "array",
           "items": {
-            "type": "object",
-            "additionalProperties": true
+            "type": "string",
+            "enum": [
+              "stats"
+            ]
           },
           "description": "Optionally expand the response to include additional data. `stats` - Requests the most recently calculated statistics for a segment. Segment stats are recalculated once daily around 7 a.m. UTC for dynamic segments, but can be manually recalculated at any time in the dashboard. Manual and static segments only calculate once upon upload or creation."
-        },
-        "Authorization": {
-          "type": "string",
-          "description": "Bearer authentication"
         }
-      },
-      "required": [
-        "publicationId",
-        "Authorization"
-      ]
+      }
     }
   },
   {
@@ -2307,13 +2405,11 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
+          "type": "string",
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "segmentId": {
-          "type": "object",
-          "additionalProperties": true,
+          "type": "string",
           "description": "The prefixed ID of the segment object"
         },
         "limit": {
@@ -2327,20 +2423,20 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
         "expand[]": {
           "type": "array",
           "items": {
-            "type": "object",
-            "additionalProperties": true
+            "type": "string",
+            "enum": [
+              "stats",
+              "custom_fields",
+              "referrals",
+              "tags",
+              "subscription_premium_tiers"
+            ]
           },
           "description": "Optionally expand the response to include additional data. `stats` - Returns statistics about the subscription(s). `custom_fields` - Returns custom field values set on the subscription. `referrals` - Returns referrals made by the subscription. `tags` - Returns tags associated with the subscription. `subscription_premium_tiers` - Returns premium tier(s) the subscription is subscribed to."
-        },
-        "Authorization": {
-          "type": "string",
-          "description": "Bearer authentication"
         }
       },
       "required": [
-        "publicationId",
-        "segmentId",
-        "Authorization"
+        "segmentId"
       ]
     }
   },
@@ -2353,24 +2449,16 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
+          "type": "string",
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "segmentId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the segment object"
-        },
-        "Authorization": {
           "type": "string",
-          "description": "Bearer authentication"
+          "description": "The prefixed ID of the segment object"
         }
       },
       "required": [
-        "publicationId",
-        "segmentId",
-        "Authorization"
+        "segmentId"
       ]
     }
   },
@@ -2383,32 +2471,26 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
+          "type": "string",
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "segmentId": {
-          "type": "object",
-          "additionalProperties": true,
+          "type": "string",
           "description": "The prefixed ID of the segment object"
         },
         "expand[]": {
           "type": "array",
           "items": {
-            "type": "object",
-            "additionalProperties": true
+            "type": "string",
+            "enum": [
+              "stats"
+            ]
           },
           "description": "Optionally expand the response to include additional data. `stats` - Requests the most recently calculated statistics for a segment. Segment stats are recalculated once daily around 7 a.m. UTC for dynamic segments, but can be manually recalculated at any time in the dashboard. Manual and static segments only calculate once upon upload or creation."
-        },
-        "Authorization": {
-          "type": "string",
-          "description": "Bearer authentication"
         }
       },
       "required": [
-        "publicationId",
-        "segmentId",
-        "Authorization"
+        "segmentId"
       ]
     }
   },
@@ -2421,23 +2503,106 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
-        },
-        "Authorization": {
           "type": "string",
-          "description": "Bearer authentication"
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "body": {
           "type": "object",
+          "properties": {
+            "email": {
+              "type": "string"
+            },
+            "reactivate_existing": {
+              "type": "boolean"
+            },
+            "send_welcome_email": {
+              "type": "boolean"
+            },
+            "utm_source": {
+              "type": "string"
+            },
+            "utm_medium": {
+              "type": "string"
+            },
+            "utm_campaign": {
+              "type": "string"
+            },
+            "utm_term": {
+              "type": "string"
+            },
+            "utm_content": {
+              "type": "string"
+            },
+            "referring_site": {
+              "type": "string"
+            },
+            "referral_code": {
+              "type": "string"
+            },
+            "custom_fields": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "double_opt_override": {
+              "type": "string"
+            },
+            "tier": {
+              "type": "string",
+              "enum": [
+                "free",
+                "premium"
+              ]
+            },
+            "premium_tiers": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "premium_tier_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "stripe_customer_id": {
+              "type": "string"
+            },
+            "automation_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "newsletter_list_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "skip_newsletter_list_auto_subscribe": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "email"
+          ],
           "additionalProperties": true,
           "description": "JSON request body"
         }
       },
       "required": [
-        "publicationId",
-        "Authorization",
         "body"
       ]
     }
@@ -2451,24 +2616,16 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
+          "type": "string",
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "subscriptionId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the subscription object"
-        },
-        "Authorization": {
           "type": "string",
-          "description": "Bearer authentication"
+          "description": "The prefixed ID of the subscription object"
         }
       },
       "required": [
-        "publicationId",
-        "subscriptionId",
-        "Authorization"
+        "subscriptionId"
       ]
     }
   },
@@ -2481,28 +2638,27 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
+          "type": "string",
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "email": {
           "type": "string",
           "description": "The ID of the subscriber object"
         },
         "expand[]": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "Optional list of expandable objects.`subscription_premium_tiers ` - Returns an array of tiers the subscription is associated with.`referrals` - Returns an array of subscriptions with limited data - `id`, `email`, and `status`. These are the subscriptions that were referred by this subscription.`stats` - Returns statistics about the subscription(s).`custom_fields` - Returns an array of custom field values that have been set on the subscription. `tags` - Returns an array of tags that have been set on the subscription.`newsletter_lists` - Returns an array of newsletter list prefixed IDs the subscription is actively subscribed to."
-        },
-        "Authorization": {
           "type": "string",
-          "description": "Bearer authentication"
+          "enum": [
+            "stats",
+            "custom_fields",
+            "referrals",
+            "tags",
+            "newsletter_lists"
+          ],
+          "description": "Optional list of expandable objects.`subscription_premium_tiers ` - Returns an array of tiers the subscription is associated with.`referrals` - Returns an array of subscriptions with limited data - `id`, `email`, and `status`. These are the subscriptions that were referred by this subscription.`stats` - Returns statistics about the subscription(s).`custom_fields` - Returns an array of custom field values that have been set on the subscription. `tags` - Returns an array of tags that have been set on the subscription.`newsletter_lists` - Returns an array of newsletter list prefixed IDs the subscription is actively subscribed to."
         }
       },
       "required": [
-        "publicationId",
-        "email",
-        "Authorization"
+        "email"
       ]
     }
   },
@@ -2515,29 +2671,27 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
+          "type": "string",
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "subscriptionId": {
-          "type": "object",
-          "additionalProperties": true,
+          "type": "string",
           "description": "The prefixed ID of the subscription object"
         },
         "expand[]": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "Optional list of expandable objects.`subscription_premium_tiers` - Returns an array of tiers the subscription is associated with.`referrals` - Returns an array of subscriptions with limited data - `id`, `email`, and `status`. These are the subscriptions that were referred by this subscription.`stats` - Returns statistics about the subscription(s).`custom_fields` - Returns an array of custom field values that have been set on the subscription. `tags` - Returns an array of tags that have been set on the subscription.`newsletter_lists` - Returns an array of newsletter list prefixed IDs the subscription is actively subscribed to."
-        },
-        "Authorization": {
           "type": "string",
-          "description": "Bearer authentication"
+          "enum": [
+            "stats",
+            "custom_fields",
+            "referrals",
+            "tags",
+            "newsletter_lists"
+          ],
+          "description": "Optional list of expandable objects.`subscription_premium_tiers` - Returns an array of tiers the subscription is associated with.`referrals` - Returns an array of subscriptions with limited data - `id`, `email`, and `status`. These are the subscriptions that were referred by this subscription.`stats` - Returns statistics about the subscription(s).`custom_fields` - Returns an array of custom field values that have been set on the subscription. `tags` - Returns an array of tags that have been set on the subscription.`newsletter_lists` - Returns an array of newsletter list prefixed IDs the subscription is actively subscribed to."
         }
       },
       "required": [
-        "publicationId",
-        "subscriptionId",
-        "Authorization"
+        "subscriptionId"
       ]
     }
   },
@@ -2550,23 +2704,38 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
+          "type": "string",
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "expand[]": {
-          "type": "object",
-          "additionalProperties": true,
+          "type": "string",
+          "enum": [
+            "stats",
+            "custom_fields",
+            "referrals",
+            "newsletter_lists"
+          ],
           "description": "Optional list of expandable objects.`subscription_premium_tiers ` - Returns an array of tiers the subscription is associated with.`referrals` - Returns an array of subscriptions with limited data - `id`, `email`, and `status`. These are the subscriptions that were referred by this subscription.`stats` - Returns statistics about the subscription(s).`custom_fields` - Returns an array of custom field values that have been set on the subscription. `newsletter_lists` - Returns an array of newsletter list prefixed IDs the subscription is actively subscribed to."
         },
         "status": {
-          "type": "object",
-          "additionalProperties": true,
+          "type": "string",
+          "enum": [
+            "validating",
+            "invalid",
+            "pending",
+            "active",
+            "inactive",
+            "all"
+          ],
           "description": "Optionally filter the results by a status"
         },
         "tier": {
-          "type": "object",
-          "additionalProperties": true,
+          "type": "string",
+          "enum": [
+            "free",
+            "premium",
+            "all"
+          ],
           "description": "Optionally filter the results by a their tier"
         },
         "premium_tiers[]": {
@@ -2594,28 +2763,25 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
           "description": "Optional email address to find a subscription.This param must be an exact match and is case insensitive."
         },
         "order_by": {
-          "type": "object",
-          "additionalProperties": true,
+          "type": "string",
+          "enum": [
+            "created"
+          ],
           "description": "The field that the results are sorted by. Defaults to created `created` - The time in which the subscription was first created."
         },
         "direction": {
-          "type": "object",
-          "additionalProperties": true,
+          "type": "string",
+          "enum": [
+            "asc",
+            "desc"
+          ],
           "description": "The direction that the results are sorted in. Defaults to asc `asc` - Ascending, sorts from smallest to largest. `desc` - Descending, sorts from largest to smallest."
         },
         "creation_date": {
           "type": "string",
           "description": "Optional date entry (in the format YYYY/MM/DD) that filters returned subscriptions by their creation date."
-        },
-        "Authorization": {
-          "type": "string",
-          "description": "Bearer authentication"
         }
-      },
-      "required": [
-        "publicationId",
-        "Authorization"
-      ]
+      }
     }
   },
   {
@@ -2627,18 +2793,12 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
+          "type": "string",
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "subscriptionId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the subscription object"
-        },
-        "Authorization": {
           "type": "string",
-          "description": "Bearer authentication"
+          "description": "The prefixed ID of the subscription object"
         },
         "body": {
           "type": "object",
@@ -2647,8 +2807,11 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
               "type": "string"
             },
             "tier": {
-              "type": "object",
-              "additionalProperties": true
+              "type": "string",
+              "enum": [
+                "free",
+                "premium"
+              ]
             },
             "premium_tier_ids": {
               "type": "array",
@@ -2663,8 +2826,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
               }
             },
             "stripe_customer_id": {
-              "type": "object",
-              "additionalProperties": true
+              "type": "string"
             },
             "unsubscribe": {
               "type": "boolean"
@@ -2673,6 +2835,17 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
               "type": "array",
               "items": {
                 "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": "string"
+                  },
+                  "delete": {
+                    "type": "boolean"
+                  }
+                },
                 "additionalProperties": true
               }
             }
@@ -2682,9 +2855,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
         }
       },
       "required": [
-        "publicationId",
         "subscriptionId",
-        "Authorization",
         "body"
       ]
     }
@@ -2698,25 +2869,22 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
+          "type": "string",
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "subscriptionId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the subscription object"
-        },
-        "Authorization": {
           "type": "string",
-          "description": "Bearer authentication"
+          "description": "The prefixed ID of the subscription object"
         },
         "body": {
           "type": "object",
           "properties": {
             "tier": {
-              "type": "object",
-              "additionalProperties": true
+              "type": "string",
+              "enum": [
+                "free",
+                "premium"
+              ]
             },
             "premium_tier_ids": {
               "type": "array",
@@ -2734,8 +2902,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
               "type": "string"
             },
             "stripe_customer_id": {
-              "type": "object",
-              "additionalProperties": true
+              "type": "string"
             },
             "unsubscribe": {
               "type": "boolean"
@@ -2744,6 +2911,17 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
               "type": "array",
               "items": {
                 "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": "string"
+                  },
+                  "delete": {
+                    "type": "boolean"
+                  }
+                },
                 "additionalProperties": true
               }
             }
@@ -2753,9 +2931,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
         }
       },
       "required": [
-        "publicationId",
         "subscriptionId",
-        "Authorization",
         "body"
       ]
     }
@@ -2769,17 +2945,12 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
+          "type": "string",
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "email": {
           "type": "string",
           "description": "The email of the subscription object"
-        },
-        "Authorization": {
-          "type": "string",
-          "description": "Bearer authentication"
         },
         "body": {
           "type": "object",
@@ -2788,8 +2959,11 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
               "type": "string"
             },
             "tier": {
-              "type": "object",
-              "additionalProperties": true
+              "type": "string",
+              "enum": [
+                "free",
+                "premium"
+              ]
             },
             "premium_tier_ids": {
               "type": "array",
@@ -2804,8 +2978,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
               }
             },
             "stripe_customer_id": {
-              "type": "object",
-              "additionalProperties": true
+              "type": "string"
             },
             "unsubscribe": {
               "type": "boolean"
@@ -2814,6 +2987,17 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
               "type": "array",
               "items": {
                 "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": "string"
+                  },
+                  "delete": {
+                    "type": "boolean"
+                  }
+                },
                 "additionalProperties": true
               }
             }
@@ -2823,9 +3007,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
         }
       },
       "required": [
-        "publicationId",
         "email",
-        "Authorization",
         "body"
       ]
     }
@@ -2839,16 +3021,11 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true
+          "type": "string",
+          "description": "Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "subscriptionId": {
-          "type": "object",
-          "additionalProperties": true
-        },
-        "Authorization": {
-          "type": "string",
-          "description": "Bearer authentication"
+          "type": "string"
         },
         "body": {
           "type": "object",
@@ -2865,9 +3042,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
         }
       },
       "required": [
-        "publicationId",
         "subscriptionId",
-        "Authorization",
         "body"
       ]
     }
@@ -2881,13 +3056,8 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
-        },
-        "Authorization": {
           "type": "string",
-          "description": "Bearer authentication"
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "body": {
           "type": "object",
@@ -2902,6 +3072,56 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
               "type": "array",
               "items": {
                 "type": "object",
+                "properties": {
+                  "currency": {
+                    "type": "string",
+                    "enum": [
+                      "usd",
+                      "aud",
+                      "cad",
+                      "eur",
+                      "gbp",
+                      "inr",
+                      "brl",
+                      "mxn",
+                      "nzd",
+                      "dkk"
+                    ]
+                  },
+                  "amount_cents": {
+                    "type": "number"
+                  },
+                  "enabled": {
+                    "type": "boolean"
+                  },
+                  "interval": {
+                    "type": "string",
+                    "enum": [
+                      "month",
+                      "quarter",
+                      "year",
+                      "one_time",
+                      "donation"
+                    ]
+                  },
+                  "interval_display": {
+                    "type": "string"
+                  },
+                  "cta": {
+                    "type": "string"
+                  },
+                  "features": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "currency",
+                  "amount_cents",
+                  "interval"
+                ],
                 "additionalProperties": true
               }
             }
@@ -2914,8 +3134,6 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
         }
       },
       "required": [
-        "publicationId",
-        "Authorization",
         "body"
       ]
     }
@@ -2929,9 +3147,8 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
+          "type": "string",
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "expand[]": {
           "type": "string",
@@ -2946,19 +3163,14 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
           "description": "Pagination returns the results in pages. Each page contains the number of results specified by the `limit` (default: 10).If not specified, results 1-10 from page 1 will be returned."
         },
         "direction": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The direction that the results are sorted in. Defaults to asc `asc` - Ascending, sorts from smallest to largest. `desc` - Descending, sorts from largest to smallest."
-        },
-        "Authorization": {
           "type": "string",
-          "description": "Bearer authentication"
+          "enum": [
+            "asc",
+            "desc"
+          ],
+          "description": "The direction that the results are sorted in. Defaults to asc `asc` - Ascending, sorts from smallest to largest. `desc` - Descending, sorts from largest to smallest."
         }
-      },
-      "required": [
-        "publicationId",
-        "Authorization"
-      ]
+      }
     }
   },
   {
@@ -2970,18 +3182,12 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
+          "type": "string",
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "tierId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the tier object"
-        },
-        "Authorization": {
           "type": "string",
-          "description": "Bearer authentication"
+          "description": "The prefixed ID of the tier object"
         },
         "body": {
           "type": "object",
@@ -2996,6 +3202,60 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
               "type": "array",
               "items": {
                 "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "currency": {
+                    "type": "string",
+                    "enum": [
+                      "usd",
+                      "aud",
+                      "cad",
+                      "eur",
+                      "gbp",
+                      "inr",
+                      "brl",
+                      "mxn",
+                      "nzd",
+                      "dkk"
+                    ]
+                  },
+                  "amount_cents": {
+                    "type": "number"
+                  },
+                  "interval": {
+                    "type": "string",
+                    "enum": [
+                      "month",
+                      "quarter",
+                      "year",
+                      "one_time",
+                      "donation"
+                    ]
+                  },
+                  "interval_display": {
+                    "type": "string"
+                  },
+                  "cta": {
+                    "type": "string"
+                  },
+                  "features": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "delete": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "id",
+                  "currency",
+                  "amount_cents",
+                  "interval"
+                ],
                 "additionalProperties": true
               }
             }
@@ -3005,9 +3265,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
         }
       },
       "required": [
-        "publicationId",
         "tierId",
-        "Authorization",
         "body"
       ]
     }
@@ -3021,18 +3279,12 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
+          "type": "string",
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "tierId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the tier object"
-        },
-        "Authorization": {
           "type": "string",
-          "description": "Bearer authentication"
+          "description": "The prefixed ID of the tier object"
         },
         "body": {
           "type": "object",
@@ -3047,6 +3299,60 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
               "type": "array",
               "items": {
                 "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "currency": {
+                    "type": "string",
+                    "enum": [
+                      "usd",
+                      "aud",
+                      "cad",
+                      "eur",
+                      "gbp",
+                      "inr",
+                      "brl",
+                      "mxn",
+                      "nzd",
+                      "dkk"
+                    ]
+                  },
+                  "amount_cents": {
+                    "type": "number"
+                  },
+                  "interval": {
+                    "type": "string",
+                    "enum": [
+                      "month",
+                      "quarter",
+                      "year",
+                      "one_time",
+                      "donation"
+                    ]
+                  },
+                  "interval_display": {
+                    "type": "string"
+                  },
+                  "cta": {
+                    "type": "string"
+                  },
+                  "features": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "delete": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "id",
+                  "currency",
+                  "amount_cents",
+                  "interval"
+                ],
                 "additionalProperties": true
               }
             }
@@ -3056,9 +3362,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
         }
       },
       "required": [
-        "publicationId",
         "tierId",
-        "Authorization",
         "body"
       ]
     }
@@ -3072,28 +3376,20 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
+          "type": "string",
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "tierId": {
-          "type": "object",
-          "additionalProperties": true,
+          "type": "string",
           "description": "The prefixed ID of the tier object"
         },
         "expand[]": {
           "type": "string",
           "description": "Optional list of expandable objects.`stats` - Returns statistics about the tier(s).`prices` - Returns prices for the tier(s)."
-        },
-        "Authorization": {
-          "type": "string",
-          "description": "Bearer authentication"
         }
       },
       "required": [
-        "publicationId",
-        "tierId",
-        "Authorization"
+        "tierId"
       ]
     }
   },
@@ -3106,13 +3402,8 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
-        },
-        "Authorization": {
           "type": "string",
-          "description": "Bearer authentication"
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "body": {
           "type": "object",
@@ -3123,8 +3414,28 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
             "event_types": {
               "type": "array",
               "items": {
-                "type": "object",
-                "additionalProperties": true
+                "type": "string",
+                "enum": [
+                  "post.sent",
+                  "post.updated",
+                  "subscription.confirmed",
+                  "subscription.created",
+                  "subscription.downgraded",
+                  "subscription.paused",
+                  "subscription.resumed",
+                  "subscription.tier.paused",
+                  "subscription.tier.resumed",
+                  "subscription.upgraded",
+                  "subscription.tier.created",
+                  "subscription.tier.deleted",
+                  "subscription.deleted",
+                  "newsletter_list_subscription.subscribed",
+                  "newsletter_list_subscription.unsubscribed",
+                  "newsletter_list_subscription.paused",
+                  "newsletter_list_subscription.resumed",
+                  "post.scheduled",
+                  "survey.response_submitted"
+                ]
               }
             },
             "description": {
@@ -3140,8 +3451,6 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
         }
       },
       "required": [
-        "publicationId",
-        "Authorization",
         "body"
       ]
     }
@@ -3155,24 +3464,16 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
+          "type": "string",
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "endpointId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the webhook object"
-        },
-        "Authorization": {
           "type": "string",
-          "description": "Bearer authentication"
+          "description": "The prefixed ID of the webhook object"
         }
       },
       "required": [
-        "publicationId",
-        "endpointId",
-        "Authorization"
+        "endpointId"
       ]
     }
   },
@@ -3185,23 +3486,14 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
+          "type": "string",
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "limit": {
           "type": "number",
           "description": "A limit on the number of objects to be returned. The limit can range between 1 and 100, and the default is 10."
-        },
-        "Authorization": {
-          "type": "string",
-          "description": "Bearer authentication"
         }
-      },
-      "required": [
-        "publicationId",
-        "Authorization"
-      ]
+      }
     }
   },
   {
@@ -3213,24 +3505,16 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
+          "type": "string",
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "endpointId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the webhook object"
-        },
-        "Authorization": {
           "type": "string",
-          "description": "Bearer authentication"
+          "description": "The prefixed ID of the webhook object"
         }
       },
       "required": [
-        "publicationId",
-        "endpointId",
-        "Authorization"
+        "endpointId"
       ]
     }
   },
@@ -3243,18 +3527,12 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
       "type": "object",
       "properties": {
         "publicationId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the publication object"
+          "type": "string",
+          "description": "The prefixed ID of the publication object Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required."
         },
         "endpointId": {
-          "type": "object",
-          "additionalProperties": true,
-          "description": "The prefixed ID of the webhook object"
-        },
-        "Authorization": {
           "type": "string",
-          "description": "Bearer authentication"
+          "description": "The prefixed ID of the webhook object"
         },
         "body": {
           "type": "object",
@@ -3262,8 +3540,28 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
             "event_types": {
               "type": "array",
               "items": {
-                "type": "object",
-                "additionalProperties": true
+                "type": "string",
+                "enum": [
+                  "post.sent",
+                  "post.updated",
+                  "subscription.confirmed",
+                  "subscription.created",
+                  "subscription.downgraded",
+                  "subscription.paused",
+                  "subscription.resumed",
+                  "subscription.tier.paused",
+                  "subscription.tier.resumed",
+                  "subscription.upgraded",
+                  "subscription.tier.created",
+                  "subscription.tier.deleted",
+                  "subscription.deleted",
+                  "newsletter_list_subscription.subscribed",
+                  "newsletter_list_subscription.unsubscribed",
+                  "newsletter_list_subscription.paused",
+                  "newsletter_list_subscription.resumed",
+                  "post.scheduled",
+                  "survey.response_submitted"
+                ]
               }
             },
             "description": {
@@ -3275,9 +3573,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
         }
       },
       "required": [
-        "publicationId",
         "endpointId",
-        "Authorization",
         "body"
       ]
     }
@@ -3289,15 +3585,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
     "pathTemplate": "/workspaces/identify",
     "inputSchema": {
       "type": "object",
-      "properties": {
-        "Authorization": {
-          "type": "string",
-          "description": "Bearer authentication"
-        }
-      },
-      "required": [
-        "Authorization"
-      ]
+      "properties": {}
     }
   },
   {
@@ -3315,19 +3603,18 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
         "expand": {
           "type": "array",
           "items": {
-            "type": "object",
-            "additionalProperties": true
+            "type": "string",
+            "enum": [
+              "subscription",
+              "publication",
+              "subscription_custom_fields"
+            ]
           },
           "description": "Optionally expand the results by adding additional information. `subscription` - Returns the full Subscription object for the email address in each publication. `publication` - Returns the full Publication object instead of just ID and name. `subscription_custom_fields` - Returns custom field values nested within the subscription object. (Returns the subscription object regardless of whether `subscription` is requested.)"
-        },
-        "Authorization": {
-          "type": "string",
-          "description": "Bearer authentication"
         }
       },
       "required": [
-        "email",
-        "Authorization"
+        "email"
       ]
     }
   }
