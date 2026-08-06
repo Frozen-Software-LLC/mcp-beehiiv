@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "beehiiv-read-only": {
+      "command": "node",
+      "args": ["/absolute/path/to/mcp-beehiiv/dist/index.js"],
+      "env": {
+        "BEEHIIV_API_KEY": "your-beehiiv-api-key",
+        "BEEHIIV_PUBLICATION_ID": "pub_your-publication-id",
+        "BEEHIIV_READ_ONLY": "true",
+        "BEEHIIV_TOOL_FILTER": "posts,subscriptions"
+      }
+    }
+  }
+}

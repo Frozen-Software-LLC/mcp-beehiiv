@@ -16,8 +16,20 @@ const spec = JSON.parse(fs.readFileSync(specPath, 'utf8'));
 function cleanSummary(text) {
   return String(text ?? '')
     .replace(/<[^>]+>/g, '')
+    .replace(/\bOAuth Scope:\s*[\w:/-]+/gi, '')
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+function buildDescription(method, pathTemplate, summary, description) {
+  const base = cleanSummary(summary ?? description ?? `${method.toUpperCase()} ${pathTemplate}`);
+  const upper = method.toUpperCase();
+  let hint = 'Writes or changes Beehiiv data.';
+  if (upper === 'GET') hint = 'Read-only. Prefer a tight limit when listing.';
+  else if (upper === 'DELETE') hint = 'Destructive delete — requires confirm:true.';
+  else if (upper === 'POST') hint = 'Creates or triggers a write.';
+  else if (upper === 'PUT' || upper === 'PATCH') hint = 'Updates existing data.';
+  return `${base} [${upper} ${pathTemplate}] ${hint}`;
 }
 
 function lookupRef(ref) {
@@ -45,7 +57,6 @@ function openapiTypeToJsonSchema(schema, seen = new Set()) {
     }
     const resolved = lookupRef(schema.$ref);
     if (!resolved) {
-      // Beehiiv ID refs are strings; prefer string over opaque object.
       return { type: 'string' };
     }
     seen.add(schema.$ref);
@@ -122,14 +133,11 @@ for (const [pathTemplate, methods] of Object.entries(spec.paths ?? {})) {
     const required = [];
 
     for (const param of op.parameters ?? []) {
-      // Auth is supplied via BEEHIIV_API_KEY — never expose header params as tool args
-      // (they would otherwise be mis-routed into the query string).
       if (param.in === 'header') continue;
 
       const key = param.name;
       const prop = paramToProperty(param);
 
-      // publicationId can come from BEEHIIV_PUBLICATION_ID — keep optional for agent UX.
       if (key === 'publicationId') {
         const hint =
           'Optional when BEEHIIV_PUBLICATION_ID is set on the server; otherwise required.';
@@ -150,6 +158,14 @@ for (const [pathTemplate, methods] of Object.entries(spec.paths ?? {})) {
       if (['post', 'put', 'patch'].includes(method)) required.push('body');
     }
 
+    if (method === 'delete') {
+      properties.confirm = {
+        type: 'boolean',
+        description: 'Must be true to execute this destructive delete.',
+      };
+      required.push('confirm');
+    }
+
     const inputSchema = {
       type: 'object',
       properties,
@@ -158,7 +174,7 @@ for (const [pathTemplate, methods] of Object.entries(spec.paths ?? {})) {
 
     tools.push({
       name,
-      description: cleanSummary(op.summary ?? op.description ?? `${method.toUpperCase()} ${pathTemplate}`),
+      description: buildDescription(method, pathTemplate, op.summary, op.description),
       method: method.toUpperCase(),
       pathTemplate,
       inputSchema,

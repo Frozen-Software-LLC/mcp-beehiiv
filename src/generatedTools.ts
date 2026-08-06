@@ -14,7 +14,7 @@ export interface BeehiivToolDefinition {
 export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   {
     "name": "advertisement_opportunities_index",
-    "description": "Get advertisement opportunities OAuth Scope: posts:read",
+    "description": "Get advertisement opportunities [GET /publications/{publicationId}/advertisement_opportunities] Read-only. Prefer a tight limit when listing.",
     "method": "GET",
     "pathTemplate": "/publications/{publicationId}/advertisement_opportunities",
     "inputSchema": {
@@ -29,7 +29,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "authors_index",
-    "description": "List authors",
+    "description": "List authors [GET /publications/{publicationId}/authors] Read-only. Prefer a tight limit when listing.",
     "method": "GET",
     "pathTemplate": "/publications/{publicationId}/authors",
     "inputSchema": {
@@ -56,7 +56,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "authors_show",
-    "description": "Get author",
+    "description": "Get author [GET /publications/{publicationId}/authors/{authorId}] Read-only. Prefer a tight limit when listing.",
     "method": "GET",
     "pathTemplate": "/publications/{publicationId}/authors/{authorId}",
     "inputSchema": {
@@ -78,7 +78,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "automationJourneys_create",
-    "description": "Add subscription to an automation OAuth Scope: automations:write",
+    "description": "Add subscription to an automation [POST /publications/{publicationId}/automations/{automationId}/journeys] Creates or triggers a write.",
     "method": "POST",
     "pathTemplate": "/publications/{publicationId}/automations/{automationId}/journeys",
     "inputSchema": {
@@ -117,7 +117,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "automationJourneys_index",
-    "description": "List automation journeys OAuth Scope: automations:read",
+    "description": "List automation journeys [GET /publications/{publicationId}/automations/{automationId}/journeys] Read-only. Prefer a tight limit when listing.",
     "method": "GET",
     "pathTemplate": "/publications/{publicationId}/automations/{automationId}/journeys",
     "inputSchema": {
@@ -157,7 +157,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "automationJourneys_show",
-    "description": "Get automation journey OAuth Scope: automations:read",
+    "description": "Get automation journey [GET /publications/{publicationId}/automations/{automationId}/journeys/{automationJourneyId}] Read-only. Prefer a tight limit when listing.",
     "method": "GET",
     "pathTemplate": "/publications/{publicationId}/automations/{automationId}/journeys/{automationJourneyId}",
     "inputSchema": {
@@ -184,7 +184,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "automations_index",
-    "description": "List automations OAuth Scope: automations:read",
+    "description": "List automations [GET /publications/{publicationId}/automations] Read-only. Prefer a tight limit when listing.",
     "method": "GET",
     "pathTemplate": "/publications/{publicationId}/automations",
     "inputSchema": {
@@ -214,7 +214,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "automations_list_emails",
-    "description": "List automation emails",
+    "description": "List automation emails [GET /publications/{publicationId}/automations/{automationId}/emails] Read-only. Prefer a tight limit when listing.",
     "method": "GET",
     "pathTemplate": "/publications/{publicationId}/automations/{automationId}/emails",
     "inputSchema": {
@@ -248,7 +248,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "automations_show",
-    "description": "Get automation OAuth Scope: automations:read",
+    "description": "Get automation [GET /publications/{publicationId}/automations/{automationId}] Read-only. Prefer a tight limit when listing.",
     "method": "GET",
     "pathTemplate": "/publications/{publicationId}/automations/{automationId}",
     "inputSchema": {
@@ -277,7 +277,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "bulk_subscriptions_create",
-    "description": "Bulk create subscription OAuth Scope: subscriptions:write",
+    "description": "Bulk create subscription [POST /publications/{publicationId}/bulk_subscriptions] Creates or triggers a write.",
     "method": "POST",
     "pathTemplate": "/publications/{publicationId}/bulk_subscriptions",
     "inputSchema": {
@@ -402,7 +402,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "bulkSubscriptionUpdates_index",
-    "description": "List subscription updates OAuth Scope: subscriptions:read",
+    "description": "List subscription updates [GET /publications/{publicationId}/bulk_subscription_updates] Read-only. Prefer a tight limit when listing.",
     "method": "GET",
     "pathTemplate": "/publications/{publicationId}/bulk_subscription_updates",
     "inputSchema": {
@@ -417,7 +417,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "bulkSubscriptionUpdates_patch",
-    "description": "Update subscriptions OAuth Scope: subscriptions:write",
+    "description": "Update subscriptions [PATCH /publications/{publicationId}/subscriptions/bulk_actions] Updates existing data.",
     "method": "PATCH",
     "pathTemplate": "/publications/{publicationId}/subscriptions/bulk_actions",
     "inputSchema": {
@@ -488,7 +488,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "bulkSubscriptionUpdates_patch_status",
-    "description": "Update subscriptions' status OAuth Scope: subscriptions:write",
+    "description": "Update subscriptions' status [PATCH /publications/{publicationId}/subscriptions] Updates existing data.",
     "method": "PATCH",
     "pathTemplate": "/publications/{publicationId}/subscriptions",
     "inputSchema": {
@@ -526,7 +526,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "bulkSubscriptionUpdates_put",
-    "description": "Update subscriptions OAuth Scope: subscriptions:write",
+    "description": "Update subscriptions [PUT /publications/{publicationId}/subscriptions/bulk_actions] Updates existing data.",
     "method": "PUT",
     "pathTemplate": "/publications/{publicationId}/subscriptions/bulk_actions",
     "inputSchema": {
@@ -597,7 +597,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "bulkSubscriptionUpdates_put_status",
-    "description": "Update subscriptions' status OAuth Scope: subscriptions:write",
+    "description": "Update subscriptions' status [PUT /publications/{publicationId}/subscriptions] Updates existing data.",
     "method": "PUT",
     "pathTemplate": "/publications/{publicationId}/subscriptions",
     "inputSchema": {
@@ -635,7 +635,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "bulkSubscriptionUpdates_show",
-    "description": "Get subscription update OAuth Scope: subscriptions:read",
+    "description": "Get subscription update [GET /publications/{publicationId}/bulk_subscription_updates/{id}] Read-only. Prefer a tight limit when listing.",
     "method": "GET",
     "pathTemplate": "/publications/{publicationId}/bulk_subscription_updates/{id}",
     "inputSchema": {
@@ -657,7 +657,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "conditionSets_index",
-    "description": "List condition sets OAuth Scope: condition_sets:read",
+    "description": "List condition sets [GET /publications/{publicationId}/condition_sets] Read-only. Prefer a tight limit when listing.",
     "method": "GET",
     "pathTemplate": "/publications/{publicationId}/condition_sets",
     "inputSchema": {
@@ -691,7 +691,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "conditionSets_show",
-    "description": "Get condition set OAuth Scope: condition_sets:read",
+    "description": "Get condition set [GET /publications/{publicationId}/condition_sets/{conditionSetId}] Read-only. Prefer a tight limit when listing.",
     "method": "GET",
     "pathTemplate": "/publications/{publicationId}/condition_sets/{conditionSetId}",
     "inputSchema": {
@@ -723,7 +723,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "customFields_create",
-    "description": "Create custom field OAuth Scope: custom_fields:write",
+    "description": "Create custom field [POST /publications/{publicationId}/custom_fields] Creates or triggers a write.",
     "method": "POST",
     "pathTemplate": "/publications/{publicationId}/custom_fields",
     "inputSchema": {
@@ -767,7 +767,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "customFields_delete",
-    "description": "Delete custom field OAuth Scope: custom_fields:write",
+    "description": "Delete custom field [DELETE /publications/{publicationId}/custom_fields/{id}] Destructive delete — requires confirm:true.",
     "method": "DELETE",
     "pathTemplate": "/publications/{publicationId}/custom_fields/{id}",
     "inputSchema": {
@@ -780,16 +780,21 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
         "id": {
           "type": "string",
           "description": "The ID of the Custom Fields object"
+        },
+        "confirm": {
+          "type": "boolean",
+          "description": "Must be true to execute this destructive delete."
         }
       },
       "required": [
-        "id"
+        "id",
+        "confirm"
       ]
     }
   },
   {
     "name": "customFields_index",
-    "description": "List custom fields OAuth Scope: custom_fields:read",
+    "description": "List custom fields [GET /publications/{publicationId}/custom_fields] Read-only. Prefer a tight limit when listing.",
     "method": "GET",
     "pathTemplate": "/publications/{publicationId}/custom_fields",
     "inputSchema": {
@@ -804,7 +809,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "customFields_patch",
-    "description": "Update custom field OAuth Scope: custom_fields:write",
+    "description": "Update custom field [PATCH /publications/{publicationId}/custom_fields/{id}] Updates existing data.",
     "method": "PATCH",
     "pathTemplate": "/publications/{publicationId}/custom_fields/{id}",
     "inputSchema": {
@@ -837,7 +842,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "customFields_put",
-    "description": "Update custom field OAuth Scope: custom_fields:write",
+    "description": "Update custom field [PUT /publications/{publicationId}/custom_fields/{id}] Updates existing data.",
     "method": "PUT",
     "pathTemplate": "/publications/{publicationId}/custom_fields/{id}",
     "inputSchema": {
@@ -870,7 +875,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "customFields_show",
-    "description": "Get custom field OAuth Scope: custom_fields:read",
+    "description": "Get custom field [GET /publications/{publicationId}/custom_fields/{id}] Read-only. Prefer a tight limit when listing.",
     "method": "GET",
     "pathTemplate": "/publications/{publicationId}/custom_fields/{id}",
     "inputSchema": {
@@ -892,7 +897,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "dataDeletion_create",
-    "description": "Create data deletion request OAuth Scope: data_deletion:write",
+    "description": "Create data deletion request [POST /publications/{publicationId}/data_privacy/deletion_requests] Creates or triggers a write.",
     "method": "POST",
     "pathTemplate": "/publications/{publicationId}/data_privacy/deletion_requests",
     "inputSchema": {
@@ -923,7 +928,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "dataDeletion_index",
-    "description": "List data deletion requests OAuth Scope: data_deletion:read",
+    "description": "List data deletion requests [GET /publications/{publicationId}/data_privacy/deletion_requests] Read-only. Prefer a tight limit when listing.",
     "method": "GET",
     "pathTemplate": "/publications/{publicationId}/data_privacy/deletion_requests",
     "inputSchema": {
@@ -938,7 +943,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "dataDeletion_show",
-    "description": "Get data deletion request OAuth Scope: data_deletion:read",
+    "description": "Get data deletion request [GET /publications/{publicationId}/data_privacy/deletion_requests/{id}] Read-only. Prefer a tight limit when listing.",
     "method": "GET",
     "pathTemplate": "/publications/{publicationId}/data_privacy/deletion_requests/{id}",
     "inputSchema": {
@@ -960,7 +965,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "engagements_index",
-    "description": "Get publication engagements OAuth Scope: publications:read",
+    "description": "Get publication engagements [GET /publications/{publicationId}/engagements] Read-only. Prefer a tight limit when listing.",
     "method": "GET",
     "pathTemplate": "/publications/{publicationId}/engagements",
     "inputSchema": {
@@ -1009,7 +1014,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "newsletterLists_index",
-    "description": "List newsletter lists Beta OAuth Scope: newsletter_lists:read",
+    "description": "List newsletter lists Beta [GET /publications/{publicationId}/newsletter_lists] Read-only. Prefer a tight limit when listing.",
     "method": "GET",
     "pathTemplate": "/publications/{publicationId}/newsletter_lists",
     "inputSchema": {
@@ -1040,7 +1045,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "newsletterLists_show",
-    "description": "Get newsletter list Beta OAuth Scope: newsletter_lists:read",
+    "description": "Get newsletter list Beta [GET /publications/{publicationId}/newsletter_lists/{newsletterListId}] Read-only. Prefer a tight limit when listing.",
     "method": "GET",
     "pathTemplate": "/publications/{publicationId}/newsletter_lists/{newsletterListId}",
     "inputSchema": {
@@ -1062,7 +1067,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "newsletterListSubscriptions_create",
-    "description": "Create newsletter list subscription Beta OAuth Scope: newsletter_lists:write",
+    "description": "Create newsletter list subscription Beta [POST /publications/{publicationId}/newsletter_lists/{newsletterListId}/subscriptions] Creates or triggers a write.",
     "method": "POST",
     "pathTemplate": "/publications/{publicationId}/newsletter_lists/{newsletterListId}/subscriptions",
     "inputSchema": {
@@ -1098,7 +1103,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "newsletterListSubscriptions_index",
-    "description": "List newsletter list subscriptions Beta OAuth Scope: newsletter_lists:read",
+    "description": "List newsletter list subscriptions Beta [GET /publications/{publicationId}/newsletter_lists/{newsletterListId}/subscriptions] Read-only. Prefer a tight limit when listing.",
     "method": "GET",
     "pathTemplate": "/publications/{publicationId}/newsletter_lists/{newsletterListId}/subscriptions",
     "inputSchema": {
@@ -1140,7 +1145,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "newsletterListSubscriptions_show",
-    "description": "Get newsletter list subscription Beta OAuth Scope: newsletter_lists:read",
+    "description": "Get newsletter list subscription Beta [GET /publications/{publicationId}/newsletter_lists/{newsletterListId}/subscriptions/{newsletterListSubscriptionId}] Read-only. Prefer a tight limit when listing.",
     "method": "GET",
     "pathTemplate": "/publications/{publicationId}/newsletter_lists/{newsletterListId}/subscriptions/{newsletterListSubscriptionId}",
     "inputSchema": {
@@ -1167,7 +1172,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "newsletterListSubscriptions_update",
-    "description": "Update newsletter list subscription Beta OAuth Scope: newsletter_lists:write",
+    "description": "Update newsletter list subscription Beta [PATCH /publications/{publicationId}/newsletter_lists/{newsletterListId}/subscriptions/{newsletterListSubscriptionId}] Updates existing data.",
     "method": "PATCH",
     "pathTemplate": "/publications/{publicationId}/newsletter_lists/{newsletterListId}/subscriptions/{newsletterListSubscriptionId}",
     "inputSchema": {
@@ -1205,7 +1210,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "newsletterListSubscriptions_update_by_subscription_id",
-    "description": "Update newsletter list subscription by subscription ID Beta OAuth Scope: newsletter_lists:write",
+    "description": "Update newsletter list subscription by subscription ID Beta [PATCH /publications/{publicationId}/newsletter_lists/{newsletterListId}/subscriptions/by_subscription_id/{subscriptionId}] Updates existing data.",
     "method": "PATCH",
     "pathTemplate": "/publications/{publicationId}/newsletter_lists/{newsletterListId}/subscriptions/by_subscription_id/{subscriptionId}",
     "inputSchema": {
@@ -1243,7 +1248,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "oauth_users_identify",
-    "description": "Identify user OAuth Scope: identify:read",
+    "description": "Identify user [GET /users/identify] Read-only. Prefer a tight limit when listing.",
     "method": "GET",
     "pathTemplate": "/users/identify",
     "inputSchema": {
@@ -1253,7 +1258,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "polls_index",
-    "description": "List polls OAuth Scope: polls:read",
+    "description": "List polls [GET /publications/{publicationId}/polls] Read-only. Prefer a tight limit when listing.",
     "method": "GET",
     "pathTemplate": "/publications/{publicationId}/polls",
     "inputSchema": {
@@ -1312,7 +1317,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "polls_list_responses",
-    "description": "List poll responses OAuth Scope: polls:read",
+    "description": "List poll responses [GET /publications/{publicationId}/polls/{pollId}/responses] Read-only. Prefer a tight limit when listing.",
     "method": "GET",
     "pathTemplate": "/publications/{publicationId}/polls/{pollId}/responses",
     "inputSchema": {
@@ -1375,7 +1380,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "polls_show",
-    "description": "Get poll OAuth Scope: polls:read",
+    "description": "Get poll [GET /publications/{publicationId}/polls/{pollId}] Read-only. Prefer a tight limit when listing.",
     "method": "GET",
     "pathTemplate": "/publications/{publicationId}/polls/{pollId}",
     "inputSchema": {
@@ -1409,7 +1414,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "posts_aggregate_stats",
-    "description": "Get aggregate stats OAuth Scope: posts:read",
+    "description": "Get aggregate stats [GET /publications/{publicationId}/posts/aggregate_stats] Read-only. Prefer a tight limit when listing.",
     "method": "GET",
     "pathTemplate": "/publications/{publicationId}/posts/aggregate_stats",
     "inputSchema": {
@@ -1476,7 +1481,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "posts_create",
-    "description": "Create post OAuth Scope: posts:write",
+    "description": "Create post [POST /publications/{publicationId}/posts] Creates or triggers a write.",
     "method": "POST",
     "pathTemplate": "/publications/{publicationId}/posts",
     "inputSchema": {
@@ -1713,7 +1718,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "posts_delete",
-    "description": "Delete post OAuth Scope: posts:write",
+    "description": "Delete post [DELETE /publications/{publicationId}/posts/{postId}] Destructive delete — requires confirm:true.",
     "method": "DELETE",
     "pathTemplate": "/publications/{publicationId}/posts/{postId}",
     "inputSchema": {
@@ -1726,16 +1731,21 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
         "postId": {
           "type": "string",
           "description": "The prefixed ID of the post object"
+        },
+        "confirm": {
+          "type": "boolean",
+          "description": "Must be true to execute this destructive delete."
         }
       },
       "required": [
-        "postId"
+        "postId",
+        "confirm"
       ]
     }
   },
   {
     "name": "posts_index",
-    "description": "List posts OAuth Scope: posts:read",
+    "description": "List posts [GET /publications/{publicationId}/posts] Read-only. Prefer a tight limit when listing.",
     "method": "GET",
     "pathTemplate": "/publications/{publicationId}/posts",
     "inputSchema": {
@@ -1856,7 +1866,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "posts_show",
-    "description": "Get post OAuth Scope: posts:read",
+    "description": "Get post [GET /publications/{publicationId}/posts/{postId}] Read-only. Prefer a tight limit when listing.",
     "method": "GET",
     "pathTemplate": "/publications/{publicationId}/posts/{postId}",
     "inputSchema": {
@@ -1900,7 +1910,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "posts_test_send",
-    "description": "Send test email OAuth Scope: posts",
+    "description": "Send test email [POST /publications/{publicationId}/posts/{postId}/test_sends] Creates or triggers a write.",
     "method": "POST",
     "pathTemplate": "/publications/{publicationId}/posts/{postId}/test_sends",
     "inputSchema": {
@@ -1939,7 +1949,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "posts_update",
-    "description": "Update post OAuth Scope: posts:write",
+    "description": "Update post [PATCH /publications/{publicationId}/posts/{postId}] Updates existing data.",
     "method": "PATCH",
     "pathTemplate": "/publications/{publicationId}/posts/{postId}",
     "inputSchema": {
@@ -2097,7 +2107,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "postTemplates_index",
-    "description": "Get post templates",
+    "description": "Get post templates [GET /publications/{publicationId}/post_templates] Read-only. Prefer a tight limit when listing.",
     "method": "GET",
     "pathTemplate": "/publications/{publicationId}/post_templates",
     "inputSchema": {
@@ -2132,7 +2142,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "publications_index",
-    "description": "List publications OAuth Scope: publications:read",
+    "description": "List publications [GET /publications] Read-only. Prefer a tight limit when listing.",
     "method": "GET",
     "pathTemplate": "/publications",
     "inputSchema": {
@@ -2185,7 +2195,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "publications_show",
-    "description": "Get publication OAuth Scope: publications:read",
+    "description": "Get publication [GET /publications/{publicationId}] Read-only. Prefer a tight limit when listing.",
     "method": "GET",
     "pathTemplate": "/publications/{publicationId}",
     "inputSchema": {
@@ -2218,7 +2228,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "referralProgram_show",
-    "description": "Get referral program OAuth Scope: referral_program:read",
+    "description": "Get referral program [GET /publications/{publicationId}/referral_program] Read-only. Prefer a tight limit when listing.",
     "method": "GET",
     "pathTemplate": "/publications/{publicationId}/referral_program",
     "inputSchema": {
@@ -2241,7 +2251,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "segments_create",
-    "description": "Create segment",
+    "description": "Create segment [POST /publications/{publicationId}/segments] Creates or triggers a write.",
     "method": "POST",
     "pathTemplate": "/publications/{publicationId}/segments",
     "inputSchema": {
@@ -2276,7 +2286,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "segments_delete",
-    "description": "Delete segment OAuth Scope: segments:write",
+    "description": "Delete segment [DELETE /publications/{publicationId}/segments/{segmentId}] Destructive delete — requires confirm:true.",
     "method": "DELETE",
     "pathTemplate": "/publications/{publicationId}/segments/{segmentId}",
     "inputSchema": {
@@ -2289,16 +2299,21 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
         "segmentId": {
           "type": "string",
           "description": "The prefixed ID of the segment object"
+        },
+        "confirm": {
+          "type": "boolean",
+          "description": "Must be true to execute this destructive delete."
         }
       },
       "required": [
-        "segmentId"
+        "segmentId",
+        "confirm"
       ]
     }
   },
   {
     "name": "segments_expand_results",
-    "description": "List segment subscriber IDs OAuth Scope: segments:read",
+    "description": "List segment subscriber IDs [GET /publications/{publicationId}/segments/{segmentId}/results] Read-only. Prefer a tight limit when listing.",
     "method": "GET",
     "pathTemplate": "/publications/{publicationId}/segments/{segmentId}/results",
     "inputSchema": {
@@ -2328,7 +2343,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "segments_index",
-    "description": "List segments OAuth Scope: segments:read",
+    "description": "List segments [GET /publications/{publicationId}/segments] Read-only. Prefer a tight limit when listing.",
     "method": "GET",
     "pathTemplate": "/publications/{publicationId}/segments",
     "inputSchema": {
@@ -2398,7 +2413,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "segments_list_members",
-    "description": "List segment subscribers OAuth Scope: segments:read",
+    "description": "List segment subscribers [GET /publications/{publicationId}/segments/{segmentId}/members] Read-only. Prefer a tight limit when listing.",
     "method": "GET",
     "pathTemplate": "/publications/{publicationId}/segments/{segmentId}/members",
     "inputSchema": {
@@ -2442,7 +2457,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "segments_recalculate",
-    "description": "Recalculate segment OAuth Scope: segments:write",
+    "description": "Recalculate segment [PUT /publications/{publicationId}/segments/{segmentId}/recalculate] Updates existing data.",
     "method": "PUT",
     "pathTemplate": "/publications/{publicationId}/segments/{segmentId}/recalculate",
     "inputSchema": {
@@ -2464,7 +2479,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "segments_show",
-    "description": "Get segment OAuth Scope: segments:read",
+    "description": "Get segment [GET /publications/{publicationId}/segments/{segmentId}] Read-only. Prefer a tight limit when listing.",
     "method": "GET",
     "pathTemplate": "/publications/{publicationId}/segments/{segmentId}",
     "inputSchema": {
@@ -2496,7 +2511,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "subscriptions_create",
-    "description": "Create subscription OAuth Scope: subscriptions:write",
+    "description": "Create subscription [POST /publications/{publicationId}/subscriptions] Creates or triggers a write.",
     "method": "POST",
     "pathTemplate": "/publications/{publicationId}/subscriptions",
     "inputSchema": {
@@ -2609,7 +2624,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "subscriptions_delete",
-    "description": "Delete subscription OAuth Scope: subscriptions:write",
+    "description": "Delete subscription [DELETE /publications/{publicationId}/subscriptions/{subscriptionId}] Destructive delete — requires confirm:true.",
     "method": "DELETE",
     "pathTemplate": "/publications/{publicationId}/subscriptions/{subscriptionId}",
     "inputSchema": {
@@ -2622,16 +2637,21 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
         "subscriptionId": {
           "type": "string",
           "description": "The prefixed ID of the subscription object"
+        },
+        "confirm": {
+          "type": "boolean",
+          "description": "Must be true to execute this destructive delete."
         }
       },
       "required": [
-        "subscriptionId"
+        "subscriptionId",
+        "confirm"
       ]
     }
   },
   {
     "name": "subscriptions_get_by_email",
-    "description": "Get subscription by email OAuth Scope: subscriptions:read",
+    "description": "Get subscription by email [GET /publications/{publicationId}/subscriptions/by_email/{email}] Read-only. Prefer a tight limit when listing.",
     "method": "GET",
     "pathTemplate": "/publications/{publicationId}/subscriptions/by_email/{email}",
     "inputSchema": {
@@ -2664,7 +2684,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "subscriptions_get_by_id",
-    "description": "Get subscription by ID OAuth Scope: subscriptions:read",
+    "description": "Get subscription by ID [GET /publications/{publicationId}/subscriptions/{subscriptionId}] Read-only. Prefer a tight limit when listing.",
     "method": "GET",
     "pathTemplate": "/publications/{publicationId}/subscriptions/{subscriptionId}",
     "inputSchema": {
@@ -2697,7 +2717,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "subscriptions_index",
-    "description": "List subscriptions OAuth Scope: subscriptions:read",
+    "description": "List subscriptions [GET /publications/{publicationId}/subscriptions] Read-only. Prefer a tight limit when listing.",
     "method": "GET",
     "pathTemplate": "/publications/{publicationId}/subscriptions",
     "inputSchema": {
@@ -2786,7 +2806,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "subscriptions_patch",
-    "description": "Update subscription by ID OAuth Scope: subscriptions:write",
+    "description": "Update subscription by ID [PATCH /publications/{publicationId}/subscriptions/{subscriptionId}] Updates existing data.",
     "method": "PATCH",
     "pathTemplate": "/publications/{publicationId}/subscriptions/{subscriptionId}",
     "inputSchema": {
@@ -2862,7 +2882,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "subscriptions_put",
-    "description": "Update subscription by ID OAuth Scope: subscriptions:write",
+    "description": "Update subscription by ID [PUT /publications/{publicationId}/subscriptions/{subscriptionId}] Updates existing data.",
     "method": "PUT",
     "pathTemplate": "/publications/{publicationId}/subscriptions/{subscriptionId}",
     "inputSchema": {
@@ -2938,7 +2958,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "subscriptions_update_by_email",
-    "description": "Update subscription by email OAuth Scope: subscriptions:write",
+    "description": "Update subscription by email [PUT /publications/{publicationId}/subscriptions/by_email/{email}] Updates existing data.",
     "method": "PUT",
     "pathTemplate": "/publications/{publicationId}/subscriptions/by_email/{email}",
     "inputSchema": {
@@ -3014,7 +3034,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "subscriptionTags_create",
-    "description": "Add subscription tag OAuth Scope: subscriptions:write",
+    "description": "Add subscription tag [POST /publications/{publicationId}/subscriptions/{subscriptionId}/tags] Creates or triggers a write.",
     "method": "POST",
     "pathTemplate": "/publications/{publicationId}/subscriptions/{subscriptionId}/tags",
     "inputSchema": {
@@ -3049,7 +3069,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "tiers_create",
-    "description": "Create a tier OAuth Scope: tiers:write",
+    "description": "Create a tier [POST /publications/{publicationId}/tiers] Creates or triggers a write.",
     "method": "POST",
     "pathTemplate": "/publications/{publicationId}/tiers",
     "inputSchema": {
@@ -3140,7 +3160,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "tiers_index",
-    "description": "List tiers OAuth Scope: tiers:read",
+    "description": "List tiers [GET /publications/{publicationId}/tiers] Read-only. Prefer a tight limit when listing.",
     "method": "GET",
     "pathTemplate": "/publications/{publicationId}/tiers",
     "inputSchema": {
@@ -3175,7 +3195,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "tiers_patch",
-    "description": "Update a tier OAuth Scope: tiers:write",
+    "description": "Update a tier [PATCH /publications/{publicationId}/tiers/{tierId}] Updates existing data.",
     "method": "PATCH",
     "pathTemplate": "/publications/{publicationId}/tiers/{tierId}",
     "inputSchema": {
@@ -3272,7 +3292,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "tiers_put",
-    "description": "Update a tier OAuth Scope: tiers:write",
+    "description": "Update a tier [PUT /publications/{publicationId}/tiers/{tierId}] Updates existing data.",
     "method": "PUT",
     "pathTemplate": "/publications/{publicationId}/tiers/{tierId}",
     "inputSchema": {
@@ -3369,7 +3389,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "tiers_show",
-    "description": "Get tier OAuth Scope: tiers:read",
+    "description": "Get tier [GET /publications/{publicationId}/tiers/{tierId}] Read-only. Prefer a tight limit when listing.",
     "method": "GET",
     "pathTemplate": "/publications/{publicationId}/tiers/{tierId}",
     "inputSchema": {
@@ -3395,7 +3415,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "webhooks_create",
-    "description": "Create a webhook OAuth Scope: webhooks:write",
+    "description": "Create a webhook [POST /publications/{publicationId}/webhooks] Creates or triggers a write.",
     "method": "POST",
     "pathTemplate": "/publications/{publicationId}/webhooks",
     "inputSchema": {
@@ -3457,7 +3477,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "webhooks_delete",
-    "description": "Delete a webhook OAuth Scope: webhooks:write",
+    "description": "Delete a webhook [DELETE /publications/{publicationId}/webhooks/{endpointId}] Destructive delete — requires confirm:true.",
     "method": "DELETE",
     "pathTemplate": "/publications/{publicationId}/webhooks/{endpointId}",
     "inputSchema": {
@@ -3470,16 +3490,21 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
         "endpointId": {
           "type": "string",
           "description": "The prefixed ID of the webhook object"
+        },
+        "confirm": {
+          "type": "boolean",
+          "description": "Must be true to execute this destructive delete."
         }
       },
       "required": [
-        "endpointId"
+        "endpointId",
+        "confirm"
       ]
     }
   },
   {
     "name": "webhooks_index",
-    "description": "List webhooks OAuth Scope: webhooks:read",
+    "description": "List webhooks [GET /publications/{publicationId}/webhooks] Read-only. Prefer a tight limit when listing.",
     "method": "GET",
     "pathTemplate": "/publications/{publicationId}/webhooks",
     "inputSchema": {
@@ -3498,7 +3523,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "webhooks_show",
-    "description": "Get webhook OAuth Scope: webhooks:read",
+    "description": "Get webhook [GET /publications/{publicationId}/webhooks/{endpointId}] Read-only. Prefer a tight limit when listing.",
     "method": "GET",
     "pathTemplate": "/publications/{publicationId}/webhooks/{endpointId}",
     "inputSchema": {
@@ -3520,7 +3545,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "webhooks_update",
-    "description": "Update webhook OAuth Scope: webhooks:write",
+    "description": "Update webhook [PATCH /publications/{publicationId}/webhooks/{endpointId}] Updates existing data.",
     "method": "PATCH",
     "pathTemplate": "/publications/{publicationId}/webhooks/{endpointId}",
     "inputSchema": {
@@ -3580,7 +3605,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "workspaces_identify",
-    "description": "Identify workspace OAuth Scope: identify:read",
+    "description": "Identify workspace [GET /workspaces/identify] Read-only. Prefer a tight limit when listing.",
     "method": "GET",
     "pathTemplate": "/workspaces/identify",
     "inputSchema": {
@@ -3590,7 +3615,7 @@ export const BEEHIIV_TOOLS: BeehiivToolDefinition[] = [
   },
   {
     "name": "workspaces_publications_by_subscription_email",
-    "description": "Get publications by subscription email OAuth Scope: publications:read",
+    "description": "Get publications by subscription email [GET /workspaces/publications/by_subscription_email/{email}] Read-only. Prefer a tight limit when listing.",
     "method": "GET",
     "pathTemplate": "/workspaces/publications/by_subscription_email/{email}",
     "inputSchema": {

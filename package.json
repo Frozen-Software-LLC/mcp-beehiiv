@@ -1,42 +1,60 @@
 {
-  "name": "@frozen-software/mcp-beehiiv",
-  "version": "1.0.0",
-  "description": "MCP server wrapping the Beehiiv API v2 with full read/write access",
-  "type": "module",
-  "main": "dist/index.js",
-  "bin": {
-    "mcp-beehiiv": "dist/index.js"
-  },
-  "engines": {
-    "node": ">=22"
-  },
-  "scripts": {
-    "generate": "node scripts/generate-tools.mjs",
-    "build": "npm run generate && npx tsc",
-    "start": "node dist/index.js",
-    "start:http": "node dist/http.js",
-    "dev": "tsx src/index.ts",
-    "dev:http": "tsx src/http.ts",
-    "test": "vitest run",
-    "typecheck": "npx tsc --noEmit",
-    "prepublishOnly": "npm run build"
-  },
-  "keywords": [
-    "mcp",
-    "beehiiv",
-    "newsletter",
-    "model-context-protocol"
-  ],
-  "license": "MIT",
-  "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.0.1",
-    "express": "^5.2.1"
-  },
-  "devDependencies": {
-    "@types/express": "^5.0.6",
-    "@types/node": "^22.20.1",
-    "tsx": "^4.22.4",
-    "typescript": "^5.9.3",
-    "vitest": "^3.2.7"
-  }
+	"name": "@frozen-software/mcp-beehiiv",
+	"version": "1.0.0",
+	"description": "MCP server wrapping the Beehiiv API v2 with full read/write access",
+	"type": "module",
+	"main": "dist/index.js",
+	"types": "dist/index.d.ts",
+	"bin": {
+		"mcp-beehiiv": "dist/index.js"
+	},
+	"files": [
+		"dist",
+		"LICENSE",
+		"README.md",
+		"examples"
+	],
+	"engines": {
+		"node": ">=22"
+	},
+	"scripts": {
+		"generate": "node scripts/generate-tools.mjs",
+		"openapi:refresh": "node scripts/refresh-openapi.mjs",
+		"openapi:check": "node scripts/refresh-openapi.mjs --check",
+		"build": "npm run generate && npx tsc",
+		"start": "node dist/index.js",
+		"start:http": "node dist/http.js",
+		"dev": "tsx src/index.ts",
+		"dev:http": "tsx src/http.ts",
+		"test": "vitest run",
+		"typecheck": "npx tsc --noEmit",
+		"prepublishOnly": "npm run build"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/Frozen-Software-LLC/mcp-beehiiv.git"
+	},
+	"bugs": {
+		"url": "https://github.com/Frozen-Software-LLC/mcp-beehiiv/issues"
+	},
+	"homepage": "https://github.com/Frozen-Software-LLC/mcp-beehiiv#readme",
+	"keywords": [
+		"mcp",
+		"beehiiv",
+		"newsletter",
+		"model-context-protocol"
+	],
+	"license": "MIT",
+	"dependencies": {
+		"@modelcontextprotocol/sdk": "^1.0.1",
+		"ajv": "^8.20.0",
+		"express": "^5.2.1"
+	},
+	"devDependencies": {
+		"@types/express": "^5.0.6",
+		"@types/node": "^22.20.1",
+		"tsx": "^4.22.4",
+		"typescript": "^5.9.3",
+		"vitest": "^3.2.7"
+	}
 }
