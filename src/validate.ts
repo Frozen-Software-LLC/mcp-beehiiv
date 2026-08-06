@@ -19,19 +19,31 @@ function formatErrors(errors: ErrorObject[] | null | undefined): string {
 		.join("; ");
 }
 
+function cacheKey(toolName: string, schema: Record<string, unknown>): string {
+	// Schema is mutated per-call (confirm / publicationId required). Key must include that.
+	const required = Array.isArray(schema.required)
+		? [...(schema.required as string[])].sort()
+		: [];
+	const props =
+		schema.properties && typeof schema.properties === "object"
+			? Object.keys(schema.properties as Record<string, unknown>).sort()
+			: [];
+	return `${toolName}::req=${required.join(",")}::props=${props.join(",")}`;
+}
+
 /**
  * Validate tool arguments against the generated JSON Schema.
- * `confirm` is validated when present in the schema (DELETE tools).
  */
 export function validateToolArgs(
 	toolName: string,
 	schema: Record<string, unknown>,
 	args: Record<string, unknown>,
 ): { ok: true } | { ok: false; message: string } {
-	let validate = cache.get(toolName);
+	const key = cacheKey(toolName, schema);
+	let validate = cache.get(key);
 	if (!validate) {
 		const compiled = ajv.compile(schema as object);
-		cache.set(toolName, compiled);
+		cache.set(key, compiled);
 		validate = compiled;
 	}
 
