@@ -4,6 +4,13 @@ import {
   ListToolsRequestSchema,
 } from "@modelcontextprotocol/sdk/types.js";
 import type { BeehiivClient } from "./client.js";
+import {
+  allowRawRequestTool,
+  isReadOnlyMode,
+  packageVersion,
+  toolMatchesFilter,
+  toolNamePrefixes,
+} from "./config.js";
 import { BEEHIIV_TOOLS, type BeehiivToolDefinition } from "./generatedTools.js";
 
 const RAW_REQUEST_TOOL = {
@@ -42,6 +49,17 @@ const RAW_REQUEST_TOOL = {
     required: ["method", "path"],
   },
 } as const;
+
+function sanitizeQuery(
+  query: Record<string, unknown>,
+): Record<string, unknown> {
+  const cleaned: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(query)) {
+    if (key === "Authorization" || key === "authorization") continue;
+    cleaned[key] = value;
+  }
+  return cleaned;
+}
 
 /** Exported for tests — splits MCP tool args into path/query/body. */
 export function splitToolArgs(
@@ -95,39 +113,85 @@ function formatToolResult(response: {
   };
 }
 
-export function createBeehiivMcpServer(client: BeehiivClient): Server {
+function formatError(message: string) {
+  return {
+    content: [{ type: "text" as const, text: message }],
+    isError: true,
+  };
+}
+
+export function selectTools(
+  tools: BeehiivToolDefinition[] = BEEHIIV_TOOLS,
+  env: NodeJS.ProcessEnv = process.env,
+): BeehiivToolDefinition[] {
+  const readOnly = isReadOnlyMode(env);
+  const prefixes = toolNamePrefixes(env);
+  return tools.filter((tool) => {
+    if (readOnly && tool.method !== "GET") return false;
+    return toolMatchesFilter(tool.name, prefixes);
+  });
+}
+
+export function createBeehiivMcpServer(
+  client: BeehiivClient,
+  env: NodeJS.ProcessEnv = process.env,
+): Server {
   const server = new Server(
     {
       name: "beehiiv",
-      version: "1.0.0",
+      version: packageVersion(),
     },
     { capabilities: { tools: {} } },
   );
 
-  const toolMap = new Map(BEEHIIV_TOOLS.map((tool) => [tool.name, tool]));
+  const activeTools = selectTools(BEEHIIV_TOOLS, env);
+  const toolMap = new Map(activeTools.map((tool) => [tool.name, tool]));
+  const readOnly = isReadOnlyMode(env);
+  const includeRaw = allowRawRequestTool(env);
 
-  server.setRequestHandler(ListToolsRequestSchema, async () => ({
-    tools: [
-      ...BEEHIIV_TOOLS.map((tool) => ({
+  server.setRequestHandler(ListToolsRequestSchema, async () => {
+    const tools = [
+      ...activeTools.map((tool) => ({
         name: tool.name,
         description: tool.description,
         inputSchema: tool.inputSchema,
       })),
-      RAW_REQUEST_TOOL,
-    ],
-  }));
+    ];
+    if (includeRaw) {
+      tools.push({
+        ...RAW_REQUEST_TOOL,
+        description: readOnly
+          ? `${RAW_REQUEST_TOOL.description} Read-only mode: only GET is allowed.`
+          : RAW_REQUEST_TOOL.description,
+      });
+    }
+    return { tools };
+  });
 
   server.setRequestHandler(CallToolRequestSchema, async (request) => {
     const args = (request.params.arguments ?? {}) as Record<string, unknown>;
 
     if (request.params.name === "beehiiv_request") {
-      const method = String(args.method ?? "GET");
+      if (!includeRaw) {
+        return formatError(
+          "beehiiv_request is disabled while BEEHIIV_TOOL_FILTER is set. Set BEEHIIV_ALLOW_RAW=true to re-enable the escape hatch.",
+        );
+      }
+      const method = String(args.method ?? "GET").toUpperCase();
+      if (readOnly && method !== "GET") {
+        return formatError(
+          `Read-only mode is enabled (BEEHIIV_READ_ONLY). Refusing ${method} via beehiiv_request.`,
+        );
+      }
       const pathTemplate = String(args.path ?? "");
       const pathParams = (args.path_params ?? {}) as Record<string, unknown>;
+      const query = sanitizeQuery(
+        (args.query ?? {}) as Record<string, unknown>,
+      );
       const response = await client.request({
         method,
         path: client.resolvePath(pathTemplate, pathParams),
-        query: (args.query ?? {}) as Record<string, unknown>,
+        query,
         body: args.body,
       });
       return formatToolResult(response);

@@ -4,9 +4,11 @@ MCP server that wraps the [Beehiiv API v2](https://developers.beehiiv.com/) with
 
 ## Features
 
-- **78 auto-generated tools** from Beehiiv's OpenAPI spec (publications, posts, subscriptions, segments, automations, webhooks, tiers, polls, and more)
+- **Auto-generated tools** from Beehiiv's OpenAPI spec (publications, posts, subscriptions, segments, automations, webhooks, tiers, polls, and more)
 - **`beehiiv_request`** escape hatch for raw API calls
 - Default publication ID via env for single-publication setups (`publicationId` optional on tools)
+- **Read-only mode** and **tool prefix filters** to shrink agent context / block writes
+- Automatic retries on Beehiiv `429` / transient `5xx` responses
 - Stdio MCP transport — works with Cursor, Claude Desktop, Claude Code, Codex, LobsterMane, etc.
 
 ## Setup
@@ -18,12 +20,15 @@ npm run build
 
 ### Environment
 
-| Variable                    | Required   | Description                                                  |
-| --------------------------- | ---------- | ------------------------------------------------------------ |
-| `BEEHIIV_API_KEY`           | Yes        | Beehiiv API key (Bearer token)                               |
-| `BEEHIIV_PUBLICATION_ID`    | No         | Default `publicationId` for path params (e.g. `pub_…`)       |
-| `MCP_API_KEY`               | Yes (HTTP) | Client API key for hosted `/mcp` (required unless opted out) |
-| `MCP_ALLOW_UNAUTHENTICATED` | No         | Set `true` only for local HTTP testing without `MCP_API_KEY` |
+| Variable                    | Required   | Description                                                        |
+| --------------------------- | ---------- | ------------------------------------------------------------------ |
+| `BEEHIIV_API_KEY`           | Yes        | Beehiiv API key (Bearer token)                                     |
+| `BEEHIIV_PUBLICATION_ID`    | No         | Default `publicationId` for path params (e.g. `pub_…`)             |
+| `BEEHIIV_READ_ONLY`         | No         | `true` to expose only GET tools; `beehiiv_request` limited to GET  |
+| `BEEHIIV_TOOL_FILTER`       | No         | Comma-separated name prefixes, e.g. `posts,subscriptions,segments` |
+| `BEEHIIV_ALLOW_RAW`         | No         | Keep `beehiiv_request` when `BEEHIIV_TOOL_FILTER` is set (`true`)  |
+| `MCP_API_KEY`               | Yes (HTTP) | Client API key for hosted `/mcp` (required unless opted out)       |
+| `MCP_ALLOW_UNAUTHENTICATED` | No         | Set `true` only for local HTTP testing without `MCP_API_KEY`       |
 
 ## Cursor / Claude Code
 
@@ -40,6 +45,19 @@ Add to your MCP config (stdio — no `MCP_API_KEY` needed):
         "BEEHIIV_PUBLICATION_ID": "pub_your-publication-id"
       }
     }
+  }
+}
+```
+
+Read-only + smaller tool list example:
+
+```json
+{
+  "env": {
+    "BEEHIIV_API_KEY": "your-api-key",
+    "BEEHIIV_PUBLICATION_ID": "pub_your-publication-id",
+    "BEEHIIV_READ_ONLY": "true",
+    "BEEHIIV_TOOL_FILTER": "posts,subscriptions"
   }
 }
 ```
@@ -65,6 +83,8 @@ The HTTP server exposes Streamable MCP at `/mcp` (stateless). Beehiiv credential
 ```bash
 npm install -g @railway/cli
 export RAILWAY_TOKEN=...   # account or project token
+export BEEHIIV_API_KEY=...
+export BEEHIIV_PUBLICATION_ID=pub_your-publication-id   # optional
 ./scripts/deploy-railway.sh
 ```
 
